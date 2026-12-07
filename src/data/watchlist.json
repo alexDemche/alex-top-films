@@ -40,5 +40,28 @@
     "imdbId": "tt36586020",
     "accent": "#b03a2e",
     "addedAt": "2026-12-07"
+  },
+  {
+    "id": 3,
+    "mediaType": "movie",
+    "title": "Глиноликий",
+    "originalTitle": "Clayface",
+    "year": 2026,
+    "director": "James Watkins",
+    "genres": [
+      "Horror",
+      "Thriller",
+      "Sci-Fi"
+    ],
+    "poster": "/1fgtW0HSA5YuUIYdAImy6PX0Jur.jpg",
+    "backdrop": "/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
+    "overview": {
+      "uk": "Історія розповідає про моторошне падіння чоловіка: від зірки Голлівуду до одержимого помстою монстра. Це оповідь про втрату ідентичності та людяності, руйнівне кохання і темний бік наукових амбіцій.",
+      "en": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge."
+    },
+    "tmdbId": 1400940,
+    "imdbId": "tt34890576",
+    "accent": "#b03a2e",
+    "addedAt": "2026-12-07"
   }
 ]
