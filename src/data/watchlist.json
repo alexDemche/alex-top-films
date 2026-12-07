@@ -19,5 +19,26 @@
     "imdbId": "tt28535715",
     "accent": "#8a5a44",
     "addedAt": "2026-12-07"
+  },
+  {
+    "id": 2,
+    "mediaType": "movie",
+    "title": "Інша мама",
+    "originalTitle": "Other Mommy",
+    "year": 2026,
+    "director": "Rob Savage",
+    "genres": [
+      "Horror"
+    ],
+    "poster": "/4EX1u9wZ8Xa59aXxbkvo1qFsVDT.jpg",
+    "backdrop": "/smZ8BT4Vzw4iCEppTLCnN8jNYtn.jpg",
+    "overview": {
+      "uk": "Фільм занурює глядача у похмурий світ дівчинки Бели, яка встановлює зв'язок зі зловісною сутністю, що оселилася в її будинку. Найстрашніше те, що ця істота має разючу схожість із її рідною матір'ю.",
+      "en": "Young Bela forms a relationship with a sinister entity in her home that looks uncannily like her own mother, drawing her into a terrifying and increasingly dark world."
+    },
+    "tmdbId": 1400837,
+    "imdbId": "tt36586020",
+    "accent": "#b03a2e",
+    "addedAt": "2026-12-07"
   }
 ]
