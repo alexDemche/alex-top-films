@@ -1,0 +1,30 @@
+import type { Genre } from './genres.ts'
+
+export type MediaType = 'movie' | 'series'
+
+export interface Movie {
+  /** Stable numeric id, used in share links (?film=42). */
+  id: number
+  mediaType: MediaType
+  /** Ukrainian title. */
+  title: string
+  originalTitle: string
+  year: number
+  /** Director for movies, creator(s) for series. */
+  director: string
+  genres: Genre[]
+  /** My rating, 0–10, up to one decimal. */
+  rating: number
+  imdbRating?: number
+  note?: string
+  /** TMDB image path ("/abc.jpg") or an absolute URL. */
+  poster: string
+  backdrop?: string
+  overview?: { uk?: string; en?: string }
+  tmdbId?: number
+  imdbId?: string
+  /** CSS colour used for glows/accents. */
+  accent?: string
+  /** ISO date (YYYY-MM-DD) when the entry was added. */
+  addedAt?: string
+}

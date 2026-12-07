@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+
+  /* Surfaces — warm "cinema" blacks */
+  --bg: #0b0a09;
+  --surface-1: #121110;
+  --surface-2: #1a1816;
+  --surface-3: #24211d;
+  --line: rgb(255 240 220 / 0.08);
+  --line-strong: rgb(255 240 220 / 0.16);
+
+  /* Text */
+  --text: #f4eee3;
+  --text-soft: #d3cabb;
+  --text-muted: #9d9486;
+  --text-faint: #6b645a;
+
+  /* Accent — projector gold */
+  --accent: #e5b453;
+  --accent-soft: rgb(229 180 83 / 0.14);
+  --accent-ink: #1c1405;
+  --series: #8fb3ff;
+
+  /* Type */
+  --font-body: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Unbounded', 'Manrope Variable', system-ui, sans-serif;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 220ms;
+
+  --shadow-lg: 0 30px 60px -20px rgb(0 0 0 / 0.7);
+}

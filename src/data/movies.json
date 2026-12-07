@@ -1,0 +1,744 @@
+[
+  {
+    "id": 1,
+    "mediaType": "movie",
+    "title": "Інтерстеллар",
+    "originalTitle": "Interstellar",
+    "year": 2014,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Sci-Fi",
+      "Drama"
+    ],
+    "rating": 9,
+    "imdbRating": 8.7,
+    "note": "Космос, час і батьківська любов",
+    "poster": "/9d1sCoMSGJZtghS2X9us1h9u8lW.jpg",
+    "accent": "#e8b84a"
+  },
+  {
+    "id": 2,
+    "mediaType": "series",
+    "title": "Загублені",
+    "originalTitle": "Lost",
+    "year": 2004,
+    "director": "J.J. Abrams",
+    "genres": [
+      "Mystery",
+      "Drama",
+      "Sci-Fi"
+    ],
+    "rating": 9,
+    "imdbRating": 8.3,
+    "note": "Острів і загадки — один із найкращих серіалів",
+    "poster": "/s329pNjzhthA6FZrmjmk6jQch6e.jpg",
+    "accent": "#3d5a80"
+  },
+  {
+    "id": 3,
+    "mediaType": "series",
+    "title": "Венздей (1 сезон)",
+    "originalTitle": "Wednesday",
+    "year": 2022,
+    "director": "Alfred Gough",
+    "genres": [
+      "Fantasy",
+      "Comedy",
+      "Mystery"
+    ],
+    "rating": 8,
+    "imdbRating": 8,
+    "note": "Дивився 1 сезон — стильно і атмосферно",
+    "poster": "/fxdmavV2ojr73fXRHtBytWHit3g.jpg",
+    "accent": "#1a1a2e"
+  },
+  {
+    "id": 4,
+    "mediaType": "series",
+    "title": "Фоллаут",
+    "originalTitle": "Fallout",
+    "year": 2024,
+    "director": "Jonathan Nolan",
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Drama"
+    ],
+    "rating": 9,
+    "imdbRating": 8.4,
+    "note": "Крута адаптація гри",
+    "poster": "/gzrd8arPmUEJ5fHG9VZ50KUsJqU.jpg",
+    "accent": "#c4a35a"
+  },
+  {
+    "id": 5,
+    "mediaType": "series",
+    "title": "Останні з нас",
+    "originalTitle": "The Last of Us",
+    "year": 2023,
+    "director": "Craig Mazin",
+    "genres": [
+      "Drama",
+      "Sci-Fi",
+      "Horror"
+    ],
+    "rating": 9.5,
+    "imdbRating": 8.5,
+    "note": "Дуже сподобався — емоції на висоті",
+    "poster": "/60wEFrIA0mq68KKzwmep7mHEzu4.jpg",
+    "accent": "#4a6741"
+  },
+  {
+    "id": 6,
+    "mediaType": "series",
+    "title": "Гра в кальмара",
+    "originalTitle": "Squid Game",
+    "year": 2021,
+    "director": "Hwang Dong-hyuk",
+    "genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "rating": 9.2,
+    "imdbRating": 8,
+    "note": "Напруження і соціальна сатира",
+    "poster": "/iSHovbdANmUUwp4tTCYc9gTSFlj.jpg",
+    "accent": "#e84393"
+  },
+  {
+    "id": 7,
+    "mediaType": "series",
+    "title": "Дивні дива",
+    "originalTitle": "Stranger Things",
+    "year": 2016,
+    "director": "Matt Duffer",
+    "genres": [
+      "Sci-Fi",
+      "Horror",
+      "Drama"
+    ],
+    "rating": 9,
+    "imdbRating": 8.6,
+    "note": "Ностальгія 80-х і сильна атмосфера",
+    "poster": "/x04m6FF6qHpvMn24kQMpqsrDxVK.jpg",
+    "accent": "#8b0000"
+  },
+  {
+    "id": 8,
+    "mediaType": "series",
+    "title": "Чорнобиль",
+    "originalTitle": "Chernobyl",
+    "year": 2019,
+    "director": "Craig Mazin",
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "rating": 9.3,
+    "imdbRating": 9.3,
+    "note": "Міні-серіал — жорстко і реалістично",
+    "poster": "/yRon8r5RbuizP99bVd918LRB8RI.jpg",
+    "accent": "#5c6b73"
+  },
+  {
+    "id": 9,
+    "mediaType": "series",
+    "title": "Гангстерленд",
+    "originalTitle": "MobLand",
+    "year": 2025,
+    "director": "Guy Ritchie",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "rating": 8,
+    "imdbRating": 8,
+    "note": "Лондонський кримінал і сімейні клани",
+    "poster": "/bZ4BkHBrs3soGmd5PpMLbEHDh2e.jpg",
+    "accent": "#2c3e50"
+  },
+  {
+    "id": 10,
+    "mediaType": "series",
+    "title": "День Шакала",
+    "originalTitle": "The Day of the Jackal",
+    "year": 2024,
+    "director": "Brian Kirk",
+    "genres": [
+      "Thriller",
+      "Crime",
+      "Drama"
+    ],
+    "rating": 8,
+    "imdbRating": 8.1,
+    "note": "Сучасний шпигунський трилер",
+    "poster": "/sFYK8zMIpphHZVktrYVsdpLELbA.jpg",
+    "accent": "#34495e"
+  },
+  {
+    "id": 11,
+    "mediaType": "series",
+    "title": "Гра престолів",
+    "originalTitle": "Game of Thrones",
+    "year": 2011,
+    "director": "David Benioff",
+    "genres": [
+      "Fantasy",
+      "Drama"
+    ],
+    "rating": 9.5,
+    "imdbRating": 9.2,
+    "note": "Дуже сподобався — епічний світ",
+    "poster": "/cdhtHAfcYhiSVYpN40XMDrPoapP.jpg",
+    "accent": "#7b2d8e"
+  },
+  {
+    "id": 12,
+    "mediaType": "series",
+    "title": "Ферзевий гамбіт",
+    "originalTitle": "The Queen's Gambit",
+    "year": 2020,
+    "director": "Scott Frank",
+    "genres": [
+      "Drama"
+    ],
+    "rating": 9,
+    "imdbRating": 8.5,
+    "note": "Стиль і сильна історія",
+    "poster": "/pP47l8bCBci3EUzfLNWEv3CJxt5.jpg",
+    "accent": "#f5f5dc"
+  },
+  {
+    "id": 13,
+    "mediaType": "series",
+    "title": "Володар перснів: Кілець сили",
+    "originalTitle": "The Rings of Power",
+    "year": 2022,
+    "director": "J.D. Payne",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "rating": 8,
+    "imdbRating": 6.9,
+    "note": "Візуально красивий світ Толкіна",
+    "poster": "/45RSLfEgfdkfWrEMUnmJsffPwos.jpg",
+    "accent": "#8b7355"
+  },
+  {
+    "id": 14,
+    "mediaType": "series",
+    "title": "Ззовні",
+    "originalTitle": "From",
+    "year": 2022,
+    "director": "John Griffin",
+    "genres": [
+      "Horror",
+      "Mystery"
+    ],
+    "rating": 8.9,
+    "imdbRating": 7.8,
+    "note": "Містичне містечко — дуже атмосферно",
+    "poster": "/rvlPBfIm6CUQTGorQvf6wK8lPDH.jpg",
+    "accent": "#1c2833"
+  },
+  {
+    "id": 15,
+    "mediaType": "series",
+    "title": "Мандалорець",
+    "originalTitle": "The Mandalorian",
+    "year": 2019,
+    "director": "Jon Favreau",
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Adventure"
+    ],
+    "rating": 9,
+    "imdbRating": 8.6,
+    "note": "Star Wars як треба",
+    "poster": "/wTm8UkyffmBOX7AMRh3Zkn2x53A.jpg",
+    "accent": "#4169e1"
+  },
+  {
+    "id": 16,
+    "mediaType": "series",
+    "title": "Справжній детектив",
+    "originalTitle": "True Detective",
+    "year": 2014,
+    "director": "Nic Pizzolatto",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "rating": 9,
+    "imdbRating": 8.9,
+    "note": "Перший сезон — окремий шедевр",
+    "poster": "/yzbAnQp1pIhjLDEvIP1ZgAMVvrk.jpg",
+    "accent": "#7f8c8d"
+  },
+  {
+    "id": 17,
+    "mediaType": "series",
+    "title": "Ходячі мерці",
+    "originalTitle": "The Walking Dead",
+    "year": 2010,
+    "director": "Frank Darabont",
+    "genres": [
+      "Horror",
+      "Drama"
+    ],
+    "rating": 9.1,
+    "imdbRating": 8.1,
+    "note": "Зомбі-виживання на довгій дистанції",
+    "poster": "/sP16aETD39NrVycRQsJ5rYjjgGa.jpg",
+    "accent": "#556b2f"
+  },
+  {
+    "id": 18,
+    "mediaType": "series",
+    "title": "Лицар сімох королівств",
+    "originalTitle": "A Knight of the Seven Kingdoms",
+    "year": 2026,
+    "director": "Ira Parker",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "rating": 8,
+    "imdbRating": 8.4,
+    "note": "Приквел до GoT — пригоди Дunk і Egg",
+    "poster": "/bDYAjBVXblqeqjQR1M7KmW8xxKP.jpg",
+    "accent": "#b8860b"
+  },
+  {
+    "id": 19,
+    "mediaType": "series",
+    "title": "Друзі та сусіди",
+    "originalTitle": "Your Friends & Neighbors",
+    "year": 2025,
+    "director": "Jonathan Tropper",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Comedy"
+    ],
+    "rating": 8,
+    "imdbRating": 7.5,
+    "note": "Чорна комедія про успішне життя",
+    "poster": "/xGURzoKwTw6B4rrOOiQLOEPNEE.jpg",
+    "accent": "#2e4053"
+  },
+  {
+    "id": 20,
+    "mediaType": "series",
+    "title": "Миротворець",
+    "originalTitle": "Peacemaker",
+    "year": 2022,
+    "director": "James Gunn",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Sci-Fi"
+    ],
+    "rating": 8.5,
+    "imdbRating": 8.3,
+    "note": "Божевільний гумор і екшен",
+    "poster": "/ld2rrvBP2a4YKDk79vCb948x9Ld.jpg",
+    "accent": "#dc143c"
+  },
+  {
+    "id": 21,
+    "mediaType": "series",
+    "title": "Оленя",
+    "originalTitle": "Baby Reindeer",
+    "year": 2024,
+    "director": "Richard Gadd",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "rating": 9,
+    "imdbRating": 7.9,
+    "note": "Жорстко і реалістично — довго не відпускає",
+    "poster": "/yZQhLmixytYXTDpHkdGYAeEEZwd.jpg",
+    "accent": "#4a0e4e"
+  },
+  {
+    "id": 22,
+    "mediaType": "movie",
+    "title": "Гаррі Поттер (серія фільмів)",
+    "originalTitle": "Harry Potter Film Series",
+    "year": 2001,
+    "director": "Chris Columbus, Alfonso Cuarón, Mike Newell, David Yates",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "rating": 9.5,
+    "imdbRating": 7.7,
+    "note": "Початок магічної історії",
+    "poster": "/e6GHBWj2NIuVxl0eETgoRTIVRUF.jpg",
+    "accent": "#740001"
+  },
+  {
+    "id": 23,
+    "mediaType": "movie",
+    "title": "Один вдома",
+    "originalTitle": "Home Alone",
+    "year": 1990,
+    "director": "Chris Columbus",
+    "genres": [
+      "Comedy",
+      "Family"
+    ],
+    "rating": 9.1,
+    "imdbRating": 7.7,
+    "note": "Різдвяна класика з дитинства",
+    "poster": "/h6dKQj8XRK8pZSuuEVIXnqfJvhb.jpg",
+    "accent": "#c0392b"
+  },
+  {
+    "id": 24,
+    "mediaType": "movie",
+    "title": "Діва проти біди",
+    "originalTitle": "Damsel",
+    "year": 2024,
+    "director": "Juan Carlos Fresnadillo",
+    "genres": [
+      "Fantasy",
+      "Action",
+      "Adventure"
+    ],
+    "rating": 7.5,
+    "imdbRating": 6.8,
+    "note": "Темне фентезі про дракона і виживання",
+    "poster": "/tI27EdpwpY5mIVRiLCwyEYG0hUE.jpg",
+    "accent": "#8e44ad"
+  },
+  {
+    "id": 25,
+    "mediaType": "movie",
+    "title": "Зелена книга",
+    "originalTitle": "Green Book",
+    "year": 2018,
+    "director": "Peter Farrelly",
+    "genres": [
+      "Drama"
+    ],
+    "rating": 9,
+    "imdbRating": 8.2,
+    "note": "Тепла історія дружби",
+    "poster": "/u9y5ggnkXlhF6lovwbh6Cb0fWhm.jpg",
+    "accent": "#27ae60"
+  },
+  {
+    "id": 26,
+    "mediaType": "movie",
+    "title": "Втeча з Шоушенка",
+    "originalTitle": "The Shawshank Redemption",
+    "year": 1994,
+    "director": "Frank Darabont",
+    "genres": [
+      "Drama"
+    ],
+    "rating": 9.6,
+    "imdbRating": 9.3,
+    "note": "Класика про надію і свободу",
+    "poster": "/6BRshOK03BnxTedpAhZl2yZBLTY.jpg",
+    "accent": "#2c3e50"
+  },
+  {
+    "id": 27,
+    "mediaType": "movie",
+    "title": "Зелена миля",
+    "originalTitle": "The Green Mile",
+    "year": 1999,
+    "director": "Frank Darabont",
+    "genres": [
+      "Drama",
+      "Fantasy"
+    ],
+    "rating": 9.5,
+    "imdbRating": 8.6,
+    "note": "Сильна драма з надприродним елементом",
+    "poster": "/v8IlsbxC1xL3f1jA2jBKWoaTgU8.jpg",
+    "accent": "#1e8449"
+  },
+  {
+    "id": 28,
+    "mediaType": "movie",
+    "title": "Водний світ",
+    "originalTitle": "Waterworld",
+    "year": 1995,
+    "director": "Kevin Reynolds",
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "rating": 8.5,
+    "imdbRating": 6.3,
+    "note": "Постапокаліптичний екшен з Кевіном Кostnerом",
+    "poster": "/vWUxn96qDjb7LCaNyR5BDKb4NQB.jpg",
+    "accent": "#2980b9"
+  },
+  {
+    "id": 29,
+    "mediaType": "movie",
+    "title": "Ford проти Ferrari",
+    "originalTitle": "Ford v Ferrari",
+    "year": 2019,
+    "director": "James Mangold",
+    "genres": [
+      "Drama",
+      "Action"
+    ],
+    "rating": 9,
+    "imdbRating": 8.1,
+    "note": "Гонки і характери на висоті",
+    "poster": "/s775ZuocCICjxUUQcPM8fDsxO0j.jpg",
+    "accent": "#922b21"
+  },
+  {
+    "id": 30,
+    "mediaType": "movie",
+    "title": "Дюна",
+    "originalTitle": "Dune",
+    "year": 2021,
+    "director": "Denis Villeneuve",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "rating": 9.1,
+    "imdbRating": 8,
+    "note": "Візуально вражаючий sci-fi епос",
+    "poster": "/9BfGggdaTOgdKJ7MdiBVjGKy3IE.jpg",
+    "accent": "#d4a574"
+  },
+  {
+    "id": 31,
+    "mediaType": "movie",
+    "title": "Дедпул",
+    "originalTitle": "Deadpool",
+    "year": 2016,
+    "director": "Tim Miller",
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "rating": 8,
+    "imdbRating": 8,
+    "note": "Сарказм і екшен у світі Marvel",
+    "poster": "/uNgSXu6iveo9WQABOhFb72QH0qr.jpg",
+    "accent": "#c0392b"
+  },
+  {
+    "id": 32,
+    "mediaType": "movie",
+    "title": "Меню",
+    "originalTitle": "The Menu",
+    "year": 2022,
+    "director": "Mark Mylod",
+    "genres": [
+      "Thriller",
+      "Comedy",
+      "Horror"
+    ],
+    "rating": 8,
+    "imdbRating": 7.2,
+    "note": "Дивний і напружений гастро-thriller",
+    "poster": "/s28BQyaaEIAMk97iT2YCxlvKiMO.jpg",
+    "accent": "#1a1a1a"
+  },
+  {
+    "id": 33,
+    "mediaType": "movie",
+    "title": "Вaртові Галактики",
+    "originalTitle": "Guardians of the Galaxy",
+    "year": 2014,
+    "director": "James Gunn",
+    "genres": [
+      "Action",
+      "Sci-Fi",
+      "Comedy"
+    ],
+    "rating": 9,
+    "imdbRating": 8,
+    "note": "Космос і гумор як треба",
+    "poster": "/esaQNJKjE8IDk5G0tmEOJL7AaEP.jpg",
+    "accent": "#6c3483"
+  },
+  {
+    "id": 34,
+    "mediaType": "movie",
+    "title": "Шоу Трумена",
+    "originalTitle": "The Truman Show",
+    "year": 1998,
+    "director": "Peter Weir",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Sci-Fi"
+    ],
+    "rating": 9,
+    "imdbRating": 8.2,
+    "note": "Reality-show задовго до TikTok",
+    "poster": "/wf8m3EPke9X1qhkI44iGxAHIGD6.jpg",
+    "accent": "#3498db"
+  },
+  {
+    "id": 35,
+    "mediaType": "movie",
+    "title": "Початок",
+    "originalTitle": "Inception",
+    "year": 2010,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "rating": 9,
+    "imdbRating": 8.8,
+    "note": "Сни в снах — ідеальний брейн-twist",
+    "poster": "/r84x4x93LbZ2gozISTBYVeq0gLZ.jpg",
+    "accent": "#6b8cce"
+  },
+  {
+    "id": 36,
+    "mediaType": "movie",
+    "title": "Приховані фігури",
+    "originalTitle": "Hidden Figures",
+    "year": 2016,
+    "director": "Theodore Melfi",
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "rating": 8,
+    "imdbRating": 7.8,
+    "note": "Надихаюча історія про NASA",
+    "poster": "/2NmHaeRVY9G8DNWWbfOwIvN9qkj.jpg",
+    "accent": "#f39c12"
+  },
+  {
+    "id": 37,
+    "mediaType": "movie",
+    "title": "Мeсники",
+    "originalTitle": "The Avengers",
+    "year": 2012,
+    "director": "Joss Whedon",
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "rating": 9,
+    "imdbRating": 8,
+    "note": "Marvel зібрався разом",
+    "poster": "/ltTLJvfn8PIx1d6niwS4A9IJ3yM.jpg",
+    "accent": "#922b21"
+  },
+  {
+    "id": 38,
+    "mediaType": "movie",
+    "title": "Матриця",
+    "originalTitle": "The Matrix",
+    "year": 1999,
+    "director": "Lana Wachowski",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "rating": 9,
+    "imdbRating": 8.7,
+    "note": "Червона чи синя пігулка",
+    "poster": "/58748AndVH1DitlTbcbLpKHuSS2.jpg",
+    "accent": "#00ff41"
+  },
+  {
+    "id": 39,
+    "mediaType": "movie",
+    "title": "Володар перснів (трилогія)",
+    "originalTitle": "The Lord of the Rings Trilogy",
+    "year": 2001,
+    "director": "Peter Jackson",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "rating": 9.5,
+    "imdbRating": 8.9,
+    "note": "Епос який змінює fantasy",
+    "poster": "/yrEZeHgn2Y3F3G4w6qeI22LrZzQ.jpg",
+    "accent": "#2ecc71"
+  },
+  {
+    "id": 40,
+    "mediaType": "movie",
+    "title": "Гладіатор",
+    "originalTitle": "Gladiator",
+    "year": 2000,
+    "director": "Ridley Scott",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "rating": 9,
+    "imdbRating": 8.5,
+    "note": "Епічна помста в Римі",
+    "poster": "/tYcx3VtdTwl9AYzU9ItF11A5IcL.jpg",
+    "accent": "#b8860b"
+  },
+  {
+    "id": 41,
+    "mediaType": "movie",
+    "title": "Форест Гамп",
+    "originalTitle": "Forrest Gump",
+    "year": 1994,
+    "director": "Robert Zemeckis",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "rating": 9.4,
+    "imdbRating": 8.8,
+    "note": "Теплий і дуже людяний",
+    "poster": "/4Bjwrfv3GRCY71pWZvqN1gqoyU2.jpg",
+    "accent": "#5a9e6f"
+  },
+  {
+    "id": 42,
+    "mediaType": "movie",
+    "title": "Чужий",
+    "originalTitle": "Alien",
+    "year": 1979,
+    "director": "Ridley Scott",
+    "genres": [
+      "Sci-Fi",
+      "Horror"
+    ],
+    "rating": 8.9,
+    "imdbRating": 8.8,
+    "note": "Космічна фантастика",
+    "poster": "/3jogXTTyglLiwyYVnCgqylIm9Co.jpg",
+    "accent": "#f37c18"
+  },
+  {
+    "id": 43,
+    "mediaType": "movie",
+    "title": "Пірати Карибського моря (серія фільмів)",
+    "originalTitle": "Pirates of the Caribbean",
+    "year": 2003,
+    "director": "Gore Verbinski",
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Action"
+    ],
+    "rating": 9.2,
+    "imdbRating": 8.1,
+    "note": "Пірати",
+    "poster": "/wvjFt0AvZ9LY8W7yjj5sWvGOnzq.jpg",
+    "accent": "#5a5e3f"
+  }
+]

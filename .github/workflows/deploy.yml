@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Called by telegram.yml after the bot commits new movies
+  # (pushes made with GITHUB_TOKEN do not trigger `push` workflows).
+  workflow_call:
 
 permissions:
   contents: read
@@ -19,17 +22,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
+        with:
+          # Latest commit on the branch, including one just pushed by the bot.
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
-
       - run: npm ci
+      - run: npm run check
       - run: npm run build
-        env:
-          VITE_SHEET_CSV_URL: ${{ secrets.VITE_SHEET_CSV_URL }}
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

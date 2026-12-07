@@ -1,0 +1,78 @@
+name: Telegram sync
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: telegram-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      # Cheap check first, so idle runs take seconds and skip npm ci.
+      - name: Check for new messages
+        id: peek
+        run: |
+          count=$(curl -sf "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?limit=1&timeout=0" | jq '.result | length')
+          echo "pending=$([ "${count:-0}" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - if: steps.peek.outputs.pending == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - if: steps.peek.outputs.pending == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - if: steps.peek.outputs.pending == 'true'
+        run: npm ci
+
+      - name: Apply messages
+        if: steps.peek.outputs.pending == 'true'
+        id: sync
+        run: node scripts/telegram-sync.ts
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+          COMMIT_MSG_FILE: ${{ runner.temp }}/commit-msg.txt
+
+      - name: Commit and push
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          npm run validate
+          git config user.name "alex-top-films-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/movies.json
+          git commit -F "$RUNNER_TEMP/commit-msg.txt"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Notify about failure
+        if: failure()
+        run: |
+          curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=❌ Не вдалося зберегти зміни. Деталі: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

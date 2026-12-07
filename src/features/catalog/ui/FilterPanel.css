@@ -1,0 +1,38 @@
+.filter-panel {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 0.9rem;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  animation: panel-in 220ms var(--ease);
+}
+
+.filter-panel__group {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter-panel__group legend {
+  margin-bottom: 0.55rem;
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.filter-panel__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

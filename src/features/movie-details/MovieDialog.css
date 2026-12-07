@@ -1,0 +1,186 @@
+.movie-dialog {
+  margin: auto;
+  width: min(100% - 2rem, 880px);
+  max-height: min(100dvh - 2rem, 900px);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  overscroll-behavior: contain;
+}
+
+.movie-dialog[open] {
+  animation: dialog-in 280ms var(--ease);
+}
+
+.movie-dialog::backdrop {
+  background: rgb(5 4 3 / 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.movie-dialog__content {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.movie-dialog__backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  opacity: 0.35;
+  filter: blur(20px) saturate(1.2);
+  mask-image: linear-gradient(180deg, #000 20%, transparent);
+}
+
+.movie-dialog__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgb(11 10 9 / 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.movie-dialog__layout {
+  display: grid;
+  grid-template-columns: minmax(160px, 280px) 1fr;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: start;
+}
+
+.movie-dialog__poster {
+  box-shadow: var(--shadow-lg);
+}
+
+.movie-dialog__eyebrow {
+  color: var(--dlg-accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.movie-dialog__title {
+  margin-top: 0.4rem;
+  padding-right: 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.movie-dialog__original {
+  margin-top: 0.3rem;
+  color: var(--text-muted);
+}
+
+.movie-dialog__ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.movie-dialog__facts {
+  margin-top: 1.25rem;
+}
+
+.movie-dialog__facts dt {
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.movie-dialog__facts dd {
+  margin-top: 0.15rem;
+  font-weight: 600;
+}
+
+.movie-dialog__genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.movie-dialog__genres .chip {
+  min-height: 30px;
+  cursor: default;
+}
+
+.movie-dialog__note {
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--dlg-accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: rgb(255 255 255 / 0.03);
+}
+
+.movie-dialog__note figcaption {
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.movie-dialog__note blockquote {
+  margin-top: 0.35rem;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.movie-dialog__overview {
+  margin-top: 1.25rem;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.movie-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@media (max-width: 640px) {
+  .movie-dialog {
+    width: 100%;
+    max-width: none;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .movie-dialog__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-dialog__poster {
+    width: 45%;
+  }
+}
