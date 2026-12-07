@@ -16,6 +16,7 @@
   font-family: var(--font-display);
   font-size: clamp(0.95rem, 2.5vw, 1.15rem);
   font-weight: 500;
+  white-space: nowrap;
   transition:
     color var(--dur) var(--ease),
     border-color var(--dur) var(--ease);
@@ -46,4 +47,14 @@
 .list-tabs__tab[aria-current='page'] .list-tabs__count {
   background: var(--accent);
   color: var(--accent-ink);
+}
+
+@media (max-width: 480px) {
+  .list-tabs {
+    gap: 1.25rem;
+  }
+
+  .list-tabs__tab {
+    font-size: 0.9rem;
+  }
 }

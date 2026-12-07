@@ -4,7 +4,8 @@ import type { TelegramApi, TelegramUpdate } from '../../scripts/lib/telegram.ts'
 import type { LibraryStore } from './github-store.ts'
 
 export interface UpdateContext {
-  chatId: string
+  /** Chats allowed to change the lists (owner, partner…). */
+  allowedChatIds: readonly string[]
   telegram: Pick<TelegramApi, 'sendMessage' | 'call'>
   store: LibraryStore
   deps: ExecuteDeps
@@ -12,14 +13,28 @@ export interface UpdateContext {
 }
 
 const MAX_ATTEMPTS = 3
+
+export const accessDenied = (chatId: number) =>
+  `🔒 Це приватний бот.\nТвій chat id: ${chatId}\nПерешли його власнику, щоб отримати доступ.`
+
+/** "123, 456" → ["123", "456"] */
+export const parseChatIds = (value: string) =>
+  value
+    .split(/[\s,]+/)
+    .map((id) => id.trim())
+    .filter(Boolean)
 export const SAVED_NOTE = '⏳ На сайті зʼявиться за 1–2 хв.'
 
 /** Handles one Telegram update: run the command, commit if it changed data, reply. */
 export async function handleUpdate(update: TelegramUpdate, ctx: UpdateContext): Promise<void> {
   const message = update.message
   if (!message?.text) return
-  if (String(message.chat.id) !== ctx.chatId) {
-    ctx.log?.(`Ignoring message from unauthorized chat ${message.chat.id}`)
+  if (!ctx.allowedChatIds.includes(String(message.chat.id))) {
+    ctx.log?.(`Unauthorized chat ${message.chat.id}`)
+    // Tell people their id so the owner can add them; groups are ignored to avoid noise.
+    if (message.chat.type === 'private') {
+      await ctx.telegram.sendMessage(message.chat.id, accessDenied(message.chat.id))
+    }
     return
   }
 

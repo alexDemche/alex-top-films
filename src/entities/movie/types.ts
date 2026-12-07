@@ -36,3 +36,10 @@ export type WatchItem = Omit<Movie, 'rating'>
 export type Title = Movie | WatchItem
 
 export const isRated = (title: Title): title is Movie => 'rating' in title
+
+/** How titles are grouped on the site: animation (films or series) is its own kind. */
+export type Kind = MediaType | 'cartoon'
+export const KINDS = ['movie', 'series', 'cartoon'] as const satisfies readonly Kind[]
+
+export const kindOf = (title: Pick<WatchItem, 'mediaType' | 'genres'>): Kind =>
+  title.genres.includes('Animation') ? 'cartoon' : title.mediaType

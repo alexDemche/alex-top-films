@@ -1,4 +1,4 @@
-import { GENRES, type Genre, type MediaType } from '@/entities/movie'
+import { GENRES, KINDS, type Genre, type Kind } from '@/entities/movie'
 
 export const SORT_KEYS = ['rating', 'imdb', 'added', 'year-desc', 'year-asc', 'title'] as const
 export type SortKey = (typeof SORT_KEYS)[number]
@@ -7,7 +7,7 @@ export const TOP_LIMITS = [10, 25, 50, 100] as const
 
 export interface CatalogFilters {
   q: string
-  type: MediaType | null
+  type: Kind | null
   genre: Genre | null
   decade: number | null
   top: number | null
@@ -40,7 +40,7 @@ export function parseFilters(params: URLSearchParams): CatalogFilters {
   const top = toInt(params.get('top'))
   return {
     q: params.get('q') ?? '',
-    type: type === 'movie' || type === 'series' ? type : null,
+    type: includes(KINDS, type) ? type : null,
     genre: includes(GENRES, genre) ? genre : null,
     decade: decade !== null && decade % 10 === 0 ? decade : null,
     top: top !== null && (TOP_LIMITS as readonly number[]).includes(top) ? top : null,

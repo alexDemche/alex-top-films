@@ -41,7 +41,7 @@ export function MovieDialog({ movie, onClose }: MovieDialogProps) {
 }
 
 function MovieDetails({ movie, onClose }: { movie: Title; onClose: () => void }) {
-  const { t, genre, number, language } = useI18n()
+  const { t, genre, kind, number, language } = useI18n()
   const [copied, setCopied] = useState(false)
   const overview = movie.overview?.[language] ?? movie.overview?.en ?? movie.overview?.uk
 
@@ -89,7 +89,7 @@ function MovieDetails({ movie, onClose }: { movie: Title; onClose: () => void })
 
         <div className="movie-dialog__body">
           <p className="movie-dialog__eyebrow">
-            {t(movie.mediaType)} · {movie.year}
+            {kind(movie)} · {movie.year}
             {!isRated(movie) && <> · {t('tabLater')}</>}
           </p>
           <h2 id="movie-dialog-title" className="movie-dialog__title">

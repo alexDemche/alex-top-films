@@ -9,13 +9,15 @@ export function Hero({ stats }: { stats: CatalogStats }) {
     { value: String(stats.total), label: t('statsTitles') },
     { value: String(stats.movies), label: t('statsMovies') },
     { value: String(stats.series), label: t('statsSeries') },
+    { value: String(stats.cartoons), label: t('statsCartoons') },
     { value: number(stats.averageRating), label: t('statsAvg') },
   ]
 
   return (
     <section className="hero container" aria-labelledby="hero-title">
       <h1 id="hero-title" className="hero__title">
-        <span>alex</span> <span className="hero__title-accent">top</span> <span>films</span>
+        <span>Alex and Julya</span> <span className="hero__title-accent">top</span>{' '}
+        <span>films</span>
       </h1>
       <p className="hero__tagline">{t('tagline')}</p>
       <dl className="hero__stats">

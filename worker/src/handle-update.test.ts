@@ -4,7 +4,13 @@ import type { ExecuteDeps } from '../../scripts/lib/execute.ts'
 import type { Library } from '../../scripts/lib/library.ts'
 import type { TelegramUpdate } from '../../scripts/lib/telegram.ts'
 import type { LibraryStore } from './github-store.ts'
-import { handleUpdate, SAVED_NOTE, type UpdateContext } from './handle-update.ts'
+import {
+  accessDenied,
+  handleUpdate,
+  parseChatIds,
+  SAVED_NOTE,
+  type UpdateContext,
+} from './handle-update.ts'
 
 const alien: Movie = {
   id: 1,
@@ -35,7 +41,7 @@ function setup(writeResults: Array<'ok' | 'conflict'> = ['ok']) {
   const telegram = { sendMessage, call: vi.fn(async () => ({})) }
   const deps: ExecuteDeps = { catalog: null, today: '2026-12-07', siteUrl: 'https://x/' }
   const ctx: UpdateContext = {
-    chatId: '42',
+    allowedChatIds: ['42', '43'],
     telegram: telegram as unknown as UpdateContext['telegram'],
     store,
     deps,
@@ -70,10 +76,22 @@ describe('handleUpdate', () => {
     expect(replies()).toHaveLength(1)
   })
 
-  it('ignores other chats', async () => {
-    const { ctx, telegram } = setup()
-    await handleUpdate(update('/help', 999), ctx)
-    expect(telegram.sendMessage).not.toHaveBeenCalled()
+  it('accepts every allowed chat', async () => {
+    const { ctx, replies } = setup()
+    await handleUpdate(update('/last', 43), ctx)
+    expect(replies()[0]).toContain('#1 Чужий')
+  })
+
+  it('tells unknown users their chat id and changes nothing', async () => {
+    const { ctx, store, replies } = setup()
+    await handleUpdate(update('Шрек 9', 999), ctx)
+    expect(store.read).not.toHaveBeenCalled()
+    expect(replies()).toEqual([accessDenied(999)])
+  })
+
+  it('parses a comma-separated chat id list', () => {
+    expect(parseChatIds('123, 456 ,789')).toEqual(['123', '456', '789'])
+    expect(parseChatIds('123')).toEqual(['123'])
   })
 
   it('reports errors to the chat', async () => {

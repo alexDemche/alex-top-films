@@ -37,10 +37,13 @@ export const BOT_COMMANDS = [
 ]
 
 /** Shown in the empty chat before pressing Start (up to 512 chars). */
-export const BOT_DESCRIPTION = `Особистий щоденник фільмів alex top films.
+export const BOT_NAME = 'Alex and Julya top films'
+
+export const BOT_DESCRIPTION = `Наш щоденник фільмів, серіалів і мультиків — Alex and Julya top films.
 
 🎬 Подивився — напиши назву й оцінку:
 «Інтерстеллар 9.5 — космос»
+«мультик Шрек 9»
 
 👀 Хочеш подивитись потім:
 «потім Дюна»

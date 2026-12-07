@@ -1,5 +1,5 @@
 import type { CSSProperties, MouseEvent } from 'react'
-import { isRated, type Title } from '@/entities/movie'
+import { isRated, kindOf, type Title } from '@/entities/movie'
 import { titleHref } from '@/features/movie-details/titleParam'
 import { useI18n } from '@/shared/i18n'
 import { Poster } from '@/shared/ui/Poster'
@@ -13,7 +13,8 @@ interface PosterCardProps {
 }
 
 export function PosterCard({ movie, rank, onOpen }: PosterCardProps) {
-  const { t, genre, number } = useI18n()
+  const { t, genre, kind, number } = useI18n()
+  const titleKind = kindOf(movie)
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
@@ -37,8 +38,10 @@ export function PosterCard({ movie, rank, onOpen }: PosterCardProps) {
                 <RatingBadge value={number(movie.imdbRating)} label={t('imdb')} variant="imdb" />
               )
             )}
-            {movie.mediaType === 'series' && (
-              <span className="poster-card__type">{t('series')}</span>
+            {titleKind !== 'movie' && (
+              <span className={`poster-card__type poster-card__type--${titleKind}`}>
+                {kind(movie)}
+              </span>
             )}
           </div>
           {rank !== undefined && (

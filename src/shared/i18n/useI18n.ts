@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from 'react'
-import { GENRE_LABELS, type Genre } from '@/entities/movie'
+import { GENRE_LABELS, kindOf, type Genre, type Title } from '@/entities/movie'
 import { MESSAGES, type MessageKey } from './strings'
 import { usePrefs } from './usePrefs'
 
@@ -24,6 +24,15 @@ export function useI18n() {
 
   const genre = useCallback((g: Genre) => GENRE_LABELS[g][language], [language])
 
+  /** "Фільм" / "Серіал" / "Мультфільм" / "Мультсеріал". */
+  const kind = useCallback(
+    (title: Pick<Title, 'mediaType' | 'genres'>) => {
+      if (kindOf(title) !== 'cartoon') return MESSAGES[language][title.mediaType]
+      return MESSAGES[language][title.mediaType === 'series' ? 'cartoonSeries' : 'cartoonMovie']
+    },
+    [language],
+  )
+
   const number = useCallback(
     (n: number, digits = 1) =>
       n.toLocaleString(language === 'uk' ? 'uk-UA' : 'en-US', {
@@ -33,5 +42,5 @@ export function useI18n() {
     [language],
   )
 
-  return { language, setLanguage, t, genre, number }
+  return { language, setLanguage, t, genre, kind, number }
 }

@@ -1,10 +1,11 @@
 import { createDeps } from '../../scripts/lib/deps.ts'
 import { TelegramApi, type TelegramUpdate } from '../../scripts/lib/telegram.ts'
 import { GitHubStore } from './github-store.ts'
-import { handleUpdate } from './handle-update.ts'
+import { handleUpdate, parseChatIds } from './handle-update.ts'
 
 export interface Env {
   TELEGRAM_BOT_TOKEN: string
+  /** One or more chat ids, comma-separated. */
   TELEGRAM_CHAT_ID: string
   TELEGRAM_WEBHOOK_SECRET: string
   TMDB_API_KEY: string
@@ -27,7 +28,7 @@ export default {
     // Acknowledge immediately so Telegram doesn't retry; work continues in the background.
     ctx.waitUntil(
       handleUpdate(update, {
-        chatId: env.TELEGRAM_CHAT_ID,
+        allowedChatIds: parseChatIds(env.TELEGRAM_CHAT_ID),
         telegram: new TelegramApi(env.TELEGRAM_BOT_TOKEN),
         store: new GitHubStore({
           token: env.GITHUB_TOKEN,

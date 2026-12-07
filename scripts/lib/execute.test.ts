@@ -94,6 +94,14 @@ describe('execute: watched', () => {
   })
 })
 
+describe('execute: cartoons', () => {
+  it('adds the Animation genre when the message says "мультик"', async () => {
+    const result = await run('мультик Інтерстеллар 9')
+    expect(result.library.movies.at(-1)?.genres).toEqual(['Animation', 'Sci-Fi', 'Drama'])
+    expect(result.reply).toContain('Додав мультфільм')
+  })
+})
+
 describe('execute: watch later', () => {
   it('saves a title for later without a rating', async () => {
     const result = await run('потім Інтерстеллар — радили друзі')

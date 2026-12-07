@@ -18,7 +18,7 @@
   <circle cx="975" cy="150" r="105" fill="#d7a84f" opacity="0.08" />
   <circle cx="170" cy="500" r="140" fill="#f0d58a" opacity="0.06" />
   <text x="110" y="165" fill="#d8d2c4" font-family="Outfit, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="8">FILM DIARY</text>
-  <text x="110" y="318" fill="url(#gold)" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="700" letter-spacing="3">alex top films</text>
+  <text x="110" y="318" fill="url(#gold)" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" letter-spacing="2">Alex and Julya top films</text>
   <text x="116" y="390" fill="#f4f2ea" font-family="Outfit, Arial, sans-serif" font-size="36" font-weight="600">A>18AB0 :>;5:FVO DV;L<V2 V A5@V0;V2</text>
   <text x="116" y="445" fill="#a9a39a" font-family="Outfit, Arial, sans-serif" font-size="29">ratings ù posters ù search ù Ukrainian / English</text>
   <path d="M110 505H420" stroke="#d7a84f" stroke-width="5" stroke-linecap="round" />

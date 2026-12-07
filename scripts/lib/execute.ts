@@ -49,6 +49,8 @@ export const HELP = `🎬 Подивився — напиши назву і св
 Термінатор 2 9.1 бал
 Чужий 1979 8.9 — класика
 серіал Чорнобиль 9.5
+мультик Шрек 9
+мультсеріал Гравіті Фолз 9.5
 
 👀 Хочеш подивитись потім — почни з «потім»:
 
@@ -77,6 +79,11 @@ const fmt = (n: number) => n.toFixed(1).replace(/\.0$/, '')
 const name = (m: WatchItem) =>
   `${m.title}${m.originalTitle !== m.title ? ` / ${m.originalTitle}` : ''} (${m.year})`
 const describe = (m: Movie) => `#${m.id} ${name(m)} — ${fmt(m.rating)}/10`
+const kindWord = (m: WatchItem) => {
+  const series = m.mediaType === 'series'
+  if (m.genres.includes('Animation')) return series ? 'мультсеріал' : 'мультфільм'
+  return series ? 'серіал' : 'фільм'
+}
 const describeLater = (m: WatchItem) => `👀 #${m.id} ${name(m)}`
 
 const normalize = (s: string) =>
@@ -128,12 +135,18 @@ export async function execute(
     return deps.catalog.details(ref)
   }
 
-  async function enrich(found: TmdbMovie, mediaType: TitleQuery['mediaType']) {
+  async function enrich(found: TmdbMovie, query: TitleQuery) {
     const imdbRating =
       found.imdbId && deps.imdbRating ? await deps.imdbRating(found.imdbId) : undefined
+    // "мультик …" guarantees the cartoon section even if TMDB lacks the Animation genre.
+    const genres: Genre[] =
+      query.animated && !found.genres.includes('Animation')
+        ? ['Animation', ...found.genres]
+        : found.genres
     return {
       ...found,
-      mediaType: mediaType ?? found.mediaType,
+      genres,
+      mediaType: query.mediaType ?? found.mediaType,
       ...(imdbRating !== undefined && { imdbRating }),
       accent: accentFor(found.genres),
       addedAt: deps.today,
@@ -252,7 +265,7 @@ export async function execute(
       if (queued) return unchanged(`ℹ️ Вже є у списку «потім»: ${describeLater(queued)}`)
 
       const item: WatchItem = {
-        ...(await enrich(found, cmd.mediaType)),
+        ...(await enrich(found, cmd)),
         id: nextId(watchlist),
         ...(cmd.note && { note: cmd.note }),
       }
@@ -279,14 +292,14 @@ export async function execute(
       }
 
       const movie: Movie = {
-        ...(await enrich(found, cmd.mediaType)),
+        ...(await enrich(found, cmd)),
         id: nextId(movies),
         rating: cmd.rating,
         ...(cmd.note && { note: cmd.note }),
       }
       // Watched something from the watch-later list → take it off that list.
       const queued = findDuplicate(watchlist, found)
-      const kind = movie.mediaType === 'series' ? 'серіал' : 'фільм'
+      const kind = kindWord(movie)
       return {
         library: {
           movies: [...movies, movie],

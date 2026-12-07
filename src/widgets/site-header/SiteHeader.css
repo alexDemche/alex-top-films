@@ -15,6 +15,13 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: lowercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .site-header__logo {
+    font-size: 0.8rem;
+  }
 }
 
 .site-header__logo-mark {

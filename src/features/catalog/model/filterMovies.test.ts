@@ -104,7 +104,25 @@ describe('facets and stats', () => {
   })
 
   it('computes stats', () => {
-    expect(getStats(MOVIES)).toEqual({ total: 4, movies: 3, series: 1, averageRating: 8.6 })
+    expect(getStats(MOVIES)).toEqual({
+      total: 4,
+      movies: 3,
+      series: 1,
+      cartoons: 0,
+      averageRating: 8.6,
+    })
+  })
+
+  it('treats animation as its own kind', () => {
+    const shrek = movie({ id: 9, genres: ['Animation', 'Comedy'] })
+    const gravityFalls = movie({ id: 10, mediaType: 'series', genres: ['Animation', 'Mystery'] })
+    const list = [...MOVIES, shrek, gravityFalls]
+    const ids = (type: CatalogFilters['type']) =>
+      filterMovies(list, { ...DEFAULT_FILTERS, type }).map((m) => m.id)
+    expect(ids('cartoon').sort((a, b) => a - b)).toEqual([9, 10])
+    expect(ids('movie')).not.toContain(9)
+    expect(ids('series')).not.toContain(10)
+    expect(getStats(list)).toMatchObject({ movies: 3, series: 1, cartoons: 2 })
   })
 })
 

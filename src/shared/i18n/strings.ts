@@ -2,8 +2,8 @@ export const LANGUAGES = ['uk', 'en'] as const
 export type Language = (typeof LANGUAGES)[number]
 
 const uk = {
-  siteTitle: 'alex top films',
-  tagline: 'Особистий щоденник фільмів і серіалів, які залишились у памʼяті.',
+  siteTitle: 'Alex and Julya top films',
+  tagline: 'Наш щоденник фільмів, серіалів і мультиків, які залишились у памʼяті.',
   languageAria: 'Мова інтерфейсу',
   spotlight: 'У центрі уваги',
   spotlightShuffle: 'Інший фільм',
@@ -11,6 +11,7 @@ const uk = {
   statsTitles: 'тайтлів',
   statsMovies: 'фільмів',
   statsSeries: 'серіалів',
+  statsCartoons: 'мультиків',
   statsAvg: 'середня оцінка',
   searchPlaceholder: 'Назва або режисер…',
   searchAria: 'Пошук',
@@ -18,6 +19,7 @@ const uk = {
   media_all: 'Усе',
   media_movie: 'Фільми',
   media_series: 'Серіали',
+  media_cartoon: 'Мультики',
   mediaAria: 'Тип контенту',
   filters: 'Фільтри',
   genres: 'Жанри',
@@ -41,6 +43,8 @@ const uk = {
   myRating: 'Моя оцінка',
   imdb: 'IMDb',
   series: 'Серіал',
+  cartoonMovie: 'Мультфільм',
+  cartoonSeries: 'Мультсеріал',
   movie: 'Фільм',
   director: 'Режисер',
   creator: 'Автор',
@@ -68,8 +72,8 @@ const uk = {
 export type MessageKey = keyof typeof uk
 
 const en: Record<MessageKey, string> = {
-  siteTitle: 'alex top films',
-  tagline: 'A personal diary of films and series that stuck with me.',
+  siteTitle: 'Alex and Julya top films',
+  tagline: 'Our diary of films, series and cartoons that stuck with us.',
   languageAria: 'Interface language',
   spotlight: 'Spotlight',
   spotlightShuffle: 'Another one',
@@ -77,6 +81,7 @@ const en: Record<MessageKey, string> = {
   statsTitles: 'titles',
   statsMovies: 'movies',
   statsSeries: 'series',
+  statsCartoons: 'cartoons',
   statsAvg: 'average rating',
   searchPlaceholder: 'Title or director…',
   searchAria: 'Search',
@@ -84,6 +89,7 @@ const en: Record<MessageKey, string> = {
   media_all: 'All',
   media_movie: 'Movies',
   media_series: 'Series',
+  media_cartoon: 'Cartoons',
   mediaAria: 'Media type',
   filters: 'Filters',
   genres: 'Genres',
@@ -107,6 +113,8 @@ const en: Record<MessageKey, string> = {
   myRating: 'My rating',
   imdb: 'IMDb',
   series: 'Series',
+  cartoonMovie: 'Animated film',
+  cartoonSeries: 'Animated series',
   movie: 'Movie',
   director: 'Director',
   creator: 'Creator',

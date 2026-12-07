@@ -7,6 +7,8 @@ export interface TitleQuery {
   query: string
   year?: number
   mediaType?: MediaType
+  /** Explicitly a cartoon ("мультик …"): adds the Animation genre. */
+  animated?: boolean
   imdbId?: string
   tmdb?: TmdbRef
 }
@@ -40,6 +42,11 @@ const ADD_PATTERN = new RegExp(String.raw`^([\s\S]+?)\s+${RATING}(?:${NOTE_SEPAR
 /** Without a rating, ":" and "-" inside titles are common, so only clear separators split the note. */
 const LATER_NOTE = /^([\s\S]+?)(?:\s+[—–|]\s*|\s+-\s+|\s*\n\s*)([\s\S]+)$/
 
+// Order matters: "мультсеріал" must be checked before "мульт…".
+const CARTOON_SERIES_PREFIX = /^(?:мультсеріал|мультсериал|animated\s+series)\s*[:\-—]?\s+/i
+const CARTOON_MOVIE_PREFIX = /^(?:мультфільм|мультфильм|animated\s+movie)\s*[:\-—]?\s+/i
+/** Generic "cartoon": film or series, TMDB decides. */
+const CARTOON_PREFIX = /^(?:мультик|мульт|cartoon)\s*[:\-—]?\s+/i
 const SERIES_PREFIX = /^(?:серіал|сериал|series|tv|show)\s*[:\-—]?\s+/i
 const MOVIE_PREFIX = /^(?:фільм|фильм|movie|film)\s*[:\-—]?\s+/i
 const LATER_PREFIX =
@@ -150,18 +157,26 @@ export function parseMessage(input: string): Command {
   }
 }
 
-function splitMediaPrefix(
-  text: string,
-  forced?: MediaType,
-): { body: string; mediaType?: MediaType } {
-  if (SERIES_PREFIX.test(text))
-    return { body: text.replace(SERIES_PREFIX, ''), mediaType: 'series' }
-  if (MOVIE_PREFIX.test(text)) return { body: text.replace(MOVIE_PREFIX, ''), mediaType: 'movie' }
+interface TypeHint {
+  mediaType?: MediaType
+  animated?: boolean
+}
+
+function splitMediaPrefix(text: string, forced?: MediaType): TypeHint & { body: string } {
+  const prefixes: Array<[RegExp, TypeHint]> = [
+    [CARTOON_SERIES_PREFIX, { mediaType: 'series', animated: true }],
+    [CARTOON_MOVIE_PREFIX, { mediaType: 'movie', animated: true }],
+    [CARTOON_PREFIX, { animated: true }],
+    [SERIES_PREFIX, { mediaType: 'series' }],
+    [MOVIE_PREFIX, { mediaType: 'movie' }],
+  ]
+  for (const [pattern, hint] of prefixes) {
+    if (pattern.test(text)) return { body: text.replace(pattern, ''), ...hint }
+  }
   return { body: text, ...(forced && { mediaType: forced }) }
 }
 
-/** Extracts links, a trailing year and the free-text title. */
-function parseTitle(raw: string, mediaType?: MediaType): TitleQuery | null {
+function parseTitle(raw: string, { mediaType, animated }: TypeHint): TitleQuery | null {
   const imdbId = IMDB_ID.exec(raw)?.[1]
   const tmdbMatch = TMDB_URL.exec(raw)
   const tmdb: TmdbRef | undefined = tmdbMatch
@@ -183,27 +198,28 @@ function parseTitle(raw: string, mediaType?: MediaType): TitleQuery | null {
     query,
     ...(year !== undefined && { year }),
     ...(type && { mediaType: type }),
+    ...(animated && { animated }),
     ...(imdbId && { imdbId }),
     ...(tmdb && { tmdb }),
   }
 }
 
 function parseAdd(text: string, forcedType?: MediaType): Command {
-  const { body, mediaType } = splitMediaPrefix(text, forcedType)
+  const { body, ...hint } = splitMediaPrefix(text, forcedType)
   const match = ADD_PATTERN.exec(body)
   const rating = match?.[2] ? parseRating(match[2]) : null
   if (!match?.[1] || rating === null) return { kind: 'error', message: BAD_FORMAT }
 
-  const title = parseTitle(match[1], mediaType)
+  const title = parseTitle(match[1], hint)
   if (!title) return { kind: 'error', message: 'Не бачу назви фільму.' }
   const note = match[3]?.trim()
   return { kind: 'add', ...title, rating, ...(note && { note }) }
 }
 
 function parseLater(text: string): Command {
-  const { body, mediaType } = splitMediaPrefix(text.trim())
+  const { body, ...hint } = splitMediaPrefix(text.trim())
   const match = LATER_NOTE.exec(body)
-  const title = parseTitle(match?.[1] ?? body, mediaType)
+  const title = parseTitle(match?.[1] ?? body, hint)
   if (!title) return { kind: 'error', message: 'Напиши назву: «потім Дюна»' }
   const note = match?.[2]?.trim()
   return { kind: 'later-add', ...title, ...(note && { note }) }

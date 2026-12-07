@@ -122,3 +122,36 @@ describe('parseMessage: watch later', () => {
     expect(parseMessage('🌐 Сайт')).toEqual({ kind: 'site' })
   })
 })
+
+describe('parseMessage: cartoons', () => {
+  it('detects cartoon prefixes', () => {
+    expect(parseMessage('мультик Шрек 9')).toEqual({
+      kind: 'add',
+      query: 'Шрек',
+      rating: 9,
+      animated: true,
+    })
+    expect(parseMessage('мультсеріал Гравіті Фолз 9.5 — шедевр')).toEqual({
+      kind: 'add',
+      query: 'Гравіті Фолз',
+      rating: 9.5,
+      note: 'шедевр',
+      mediaType: 'series',
+      animated: true,
+    })
+    expect(parseMessage('потім мультфільм Вперед і вгору')).toEqual({
+      kind: 'later-add',
+      query: 'Вперед і вгору',
+      mediaType: 'movie',
+      animated: true,
+    })
+  })
+
+  it('does not treat titles starting with "мульт" as a prefix', () => {
+    expect(parseMessage('Мультивсесвіт 8')).toEqual({
+      kind: 'add',
+      query: 'Мультивсесвіт',
+      rating: 8,
+    })
+  })
+})

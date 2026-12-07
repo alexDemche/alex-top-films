@@ -1,4 +1,4 @@
-import type { Genre, Movie } from '@/entities/movie'
+import { kindOf, type Genre, type Movie } from '@/entities/movie'
 import type { CatalogFilters, SortKey } from './filters'
 
 const decadeOf = (year: number) => Math.floor(year / 10) * 10
@@ -35,7 +35,7 @@ export function filterMovies(
   const query = normalize(filters.q.trim())
 
   const list = movies.filter((m) => {
-    if (filters.type && m.mediaType !== filters.type) return false
+    if (filters.type && kindOf(m) !== filters.type) return false
     if (filters.genre && !m.genres.includes(filters.genre)) return false
     if (filters.decade !== null && decadeOf(m.year) !== filters.decade) return false
     if (query) {
@@ -78,16 +78,18 @@ export interface CatalogStats {
   total: number
   movies: number
   series: number
+  cartoons: number
   averageRating: number
 }
 
 export function getStats(movies: readonly Movie[]): CatalogStats {
-  const series = movies.filter((m) => m.mediaType === 'series').length
+  const count = (kind: ReturnType<typeof kindOf>) => movies.filter((m) => kindOf(m) === kind).length
   const sum = movies.reduce((acc, m) => acc + m.rating, 0)
   return {
     total: movies.length,
-    movies: movies.length - series,
-    series,
+    movies: count('movie'),
+    series: count('series'),
+    cartoons: count('cartoon'),
     averageRating: movies.length ? sum / movies.length : 0,
   }
 }

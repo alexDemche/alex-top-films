@@ -86,3 +86,7 @@
   color: var(--text-faint);
   font-size: 0.82rem;
 }
+
+.poster-card__type--cartoon {
+  color: #7fd8a6;
+}

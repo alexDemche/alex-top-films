@@ -3,20 +3,21 @@
  *
  *   npm run telegram:setup
  *
- * Env (.env.local): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID,
+ * Env (.env.local): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID[, TELEGRAM_CHAT_ID_2…],
  *   TELEGRAM_WEBHOOK_URL (the Worker URL), TELEGRAM_WEBHOOK_SECRET
  */
+import { collectChatIds } from './lib/chat-ids.ts'
 import { HELP } from './lib/execute.ts'
 import {
   BOT_COMMANDS,
   BOT_DESCRIPTION,
+  BOT_NAME,
   BOT_SHORT_DESCRIPTION,
   TelegramApi,
 } from './lib/telegram.ts'
 
 const {
   TELEGRAM_BOT_TOKEN: token,
-  TELEGRAM_CHAT_ID: chatId,
   TELEGRAM_WEBHOOK_URL: webhookUrl,
   TELEGRAM_WEBHOOK_SECRET: webhookSecret,
 } = process.env
@@ -28,6 +29,7 @@ if (!token) {
 const telegram = new TelegramApi(token)
 const me = await telegram.call<{ username: string }>('getMe')
 await telegram.call('setMyCommands', { commands: BOT_COMMANDS })
+await telegram.call('setMyName', { name: BOT_NAME })
 await telegram.call('setMyDescription', { description: BOT_DESCRIPTION })
 await telegram.call('setMyShortDescription', { short_description: BOT_SHORT_DESCRIPTION })
 console.log(`✓ Bot @${me.username}: description and commands set`)
@@ -46,10 +48,13 @@ if (webhookUrl) {
   console.log(`✓ Webhook → ${info.url} (pending: ${info.pending_update_count})`)
 }
 
-if (chatId) {
+const chatIds = collectChatIds(process.env)
+if (chatIds.length) {
   // Sends the help with the keyboard so the buttons show up right away.
-  await telegram.sendMessage(chatId, HELP)
-  console.log(`✓ Sent help with keyboard to chat ${chatId}`)
+  for (const id of chatIds) {
+    await telegram.sendMessage(id, HELP)
+    console.log(`✓ Sent help with keyboard to chat ${id}`)
+  }
 } else {
   console.log(`\nНапиши боту (https://t.me/${me.username}) і візьми chat id з:`)
   console.log(`  curl https://api.telegram.org/bot<TOKEN>/getUpdates  (працює лише без webhook)`)

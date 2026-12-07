@@ -1,4 +1,4 @@
-import type { MediaType } from '@/entities/movie'
+import type { Kind } from '@/entities/movie'
 import { useI18n } from '@/shared/i18n'
 import { cx } from '@/shared/lib/cx'
 import { CloseIcon, FilterIcon, SearchIcon } from '@/shared/ui/icons'
@@ -9,7 +9,8 @@ const MEDIA_OPTIONS = [
   { value: null, key: 'media_all' },
   { value: 'movie', key: 'media_movie' },
   { value: 'series', key: 'media_series' },
-] as const satisfies ReadonlyArray<{ value: MediaType | null; key: string }>
+  { value: 'cartoon', key: 'media_cartoon' },
+] as const satisfies ReadonlyArray<{ value: Kind | null; key: string }>
 
 const SORT_LABELS = {
   rating: 'sort_rating',
