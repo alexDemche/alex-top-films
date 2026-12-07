@@ -53,6 +53,13 @@ const uk = {
   decadeLabel: '{d}-ті',
   footer: 'Зроблено з любовʼю до кіно',
   skipToCatalog: 'До каталогу',
+  listsAria: 'Списки',
+  tabWatched: 'Переглянуті',
+  tabLater: 'Подивитись потім',
+  laterNote: 'Чому хочу подивитись',
+  laterEmpty: 'Поки порожньо',
+  laterEmptyHint: 'Напиши боту «потім Назва» — і фільм зʼявиться тут.',
+  laterIntro: 'Фільми й серіали, які хочу подивитись. Подивився — напиши боту /seen номер оцінка.',
   tmdbAttribution:
     'Дані та постери — TMDB. Цей сайт використовує TMDB API, але не схвалений і не сертифікований TMDB.',
 }
@@ -111,6 +118,13 @@ const en: Record<MessageKey, string> = {
   decadeLabel: '{d}s',
   footer: 'Made with love for cinema',
   skipToCatalog: 'Skip to catalog',
+  listsAria: 'Lists',
+  tabWatched: 'Watched',
+  tabLater: 'Watch later',
+  laterNote: 'Why I want to watch it',
+  laterEmpty: 'Nothing here yet',
+  laterEmptyHint: 'Send the bot “потім Title” and it will show up here.',
+  laterIntro: 'Films and series I want to watch. Watched one? Send the bot /seen id rating.',
   tmdbAttribution:
     'Data and posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.',
 }

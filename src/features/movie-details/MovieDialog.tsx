@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { imageUrl, type Movie } from '@/entities/movie'
+import { imageUrl, isRated, type Title } from '@/entities/movie'
 import { useI18n } from '@/shared/i18n'
 import { CloseIcon, ExternalIcon, ShareIcon } from '@/shared/ui/icons'
 import { Poster } from '@/shared/ui/Poster'
 import { RatingBadge } from '@/shared/ui/RatingBadge'
-import { shareMovie } from './share'
+import { shareTitle } from './share'
 import './MovieDialog.css'
 
 interface MovieDialogProps {
-  movie: Movie | null
+  movie: Title | null
   onClose: () => void
 }
 
@@ -40,7 +40,7 @@ export function MovieDialog({ movie, onClose }: MovieDialogProps) {
   )
 }
 
-function MovieDetails({ movie, onClose }: { movie: Movie; onClose: () => void }) {
+function MovieDetails({ movie, onClose }: { movie: Title; onClose: () => void }) {
   const { t, genre, number, language } = useI18n()
   const [copied, setCopied] = useState(false)
   const overview = movie.overview?.[language] ?? movie.overview?.en ?? movie.overview?.uk
@@ -52,7 +52,7 @@ function MovieDetails({ movie, onClose }: { movie: Movie; onClose: () => void })
   }, [copied])
 
   async function handleShare() {
-    if ((await shareMovie(movie)) === 'copied') setCopied(true)
+    if ((await shareTitle(movie)) === 'copied') setCopied(true)
   }
 
   const tmdbUrl = movie.tmdbId
@@ -90,6 +90,7 @@ function MovieDetails({ movie, onClose }: { movie: Movie; onClose: () => void })
         <div className="movie-dialog__body">
           <p className="movie-dialog__eyebrow">
             {t(movie.mediaType)} · {movie.year}
+            {!isRated(movie) && <> · {t('tabLater')}</>}
           </p>
           <h2 id="movie-dialog-title" className="movie-dialog__title">
             {movie.title}
@@ -99,7 +100,9 @@ function MovieDetails({ movie, onClose }: { movie: Movie; onClose: () => void })
           )}
 
           <div className="movie-dialog__ratings">
-            <RatingBadge value={number(movie.rating)} label={t('myRating')} size="lg" />
+            {isRated(movie) && (
+              <RatingBadge value={number(movie.rating)} label={t('myRating')} size="lg" />
+            )}
             {movie.imdbRating !== undefined && (
               <RatingBadge
                 value={number(movie.imdbRating)}
@@ -127,7 +130,7 @@ function MovieDetails({ movie, onClose }: { movie: Movie; onClose: () => void })
 
           {movie.note && (
             <figure className="movie-dialog__note">
-              <figcaption>{t('note')}</figcaption>
+              <figcaption>{t(isRated(movie) ? 'note' : 'laterNote')}</figcaption>
               <blockquote>{movie.note}</blockquote>
             </figure>
           )}

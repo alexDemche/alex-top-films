@@ -84,3 +84,41 @@ describe('parseMessage: commands', () => {
     expect(parseMessage('/wat').kind).toBe('error')
   })
 })
+
+describe('parseMessage: watch later', () => {
+  it('adds to the watch-later list', () => {
+    expect(parseMessage('потім Дюна')).toEqual({ kind: 'later-add', query: 'Дюна' })
+    expect(parseMessage('Подивитись потім: Дюна: Частина друга — радили друзі')).toEqual({
+      kind: 'later-add',
+      query: 'Дюна: Частина друга',
+      note: 'радили друзі',
+    })
+    expect(parseMessage('/later серіал Dark 2017')).toEqual({
+      kind: 'later-add',
+      query: 'Dark',
+      year: 2017,
+      mediaType: 'series',
+    })
+    expect(parseMessage('потім Spider-Man')).toEqual({ kind: 'later-add', query: 'Spider-Man' })
+  })
+
+  it('lists, removes and marks as watched', () => {
+    expect(parseMessage('/later')).toEqual({ kind: 'later-list' })
+    expect(parseMessage('👀 Подивитись потім')).toEqual({ kind: 'later-list' })
+    expect(parseMessage('/unlater 3')).toEqual({ kind: 'later-remove', id: 3 })
+    expect(parseMessage('/seen 3 9.5 — шедевр')).toEqual({
+      kind: 'seen',
+      id: 3,
+      rating: 9.5,
+      note: 'шедевр',
+    })
+    expect(parseMessage('/seen 3 8')).toEqual({ kind: 'seen', id: 3, rating: 8 })
+    expect(parseMessage('/seen 3').kind).toBe('error')
+  })
+
+  it('maps keyboard buttons', () => {
+    expect(parseMessage('📖 Як додати')).toEqual({ kind: 'help' })
+    expect(parseMessage('🕐 Останні')).toEqual({ kind: 'last' })
+    expect(parseMessage('🌐 Сайт')).toEqual({ kind: 'site' })
+  })
+})

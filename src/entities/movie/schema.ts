@@ -4,11 +4,11 @@
  */
 import { z } from 'zod'
 import { GENRES } from './genres.ts'
-import type { Movie } from './types.ts'
+import type { Movie, WatchItem } from './types.ts'
 
 const oneDecimal = (n: number) => Math.round(n * 10) === n * 10
 
-export const MovieSchema = z
+const MovieObject = z
   .object({
     id: z.number().int().positive(),
     mediaType: z.enum(['movie', 'series']),
@@ -37,14 +37,20 @@ export const MovieSchema = z
       .optional(),
     addedAt: z.iso.date().optional(),
   })
-  .strict() satisfies z.ZodType<Movie>
+  .strict()
 
-export const MoviesSchema = z.array(MovieSchema).superRefine((movies, ctx) => {
+export const MovieSchema = MovieObject satisfies z.ZodType<Movie>
+export const WatchItemSchema = MovieObject.omit({ rating: true }) satisfies z.ZodType<WatchItem>
+
+function uniqueIds(items: ReadonlyArray<{ id: number }>, ctx: z.RefinementCtx) {
   const seen = new Set<number>()
-  for (const [index, movie] of movies.entries()) {
-    if (seen.has(movie.id)) {
-      ctx.addIssue({ code: 'custom', message: `Duplicate id ${movie.id}`, path: [index, 'id'] })
+  for (const [index, item] of items.entries()) {
+    if (seen.has(item.id)) {
+      ctx.addIssue({ code: 'custom', message: `Duplicate id ${item.id}`, path: [index, 'id'] })
     }
-    seen.add(movie.id)
+    seen.add(item.id)
   }
-})
+}
+
+export const MoviesSchema = z.array(MovieSchema).superRefine(uniqueIds)
+export const WatchlistSchema = z.array(WatchItemSchema).superRefine(uniqueIds)

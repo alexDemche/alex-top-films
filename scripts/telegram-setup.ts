@@ -1,12 +1,18 @@
 /**
- * One-time bot setup: removes any webhook (polling needs none), registers
- * the command menu and prints chat ids of people who wrote to the bot.
+ * Bot setup, safe to re-run: removes any webhook (polling needs none), sets the
+ * description, command menu and keyboard, and prints chat ids of people who wrote.
  *
- *   TELEGRAM_BOT_TOKEN=... npm run telegram:setup
+ *   npm run telegram:setup
  */
-import { TelegramApi } from './lib/telegram.ts'
+import { HELP } from './lib/execute.ts'
+import {
+  BOT_COMMANDS,
+  BOT_DESCRIPTION,
+  BOT_SHORT_DESCRIPTION,
+  TelegramApi,
+} from './lib/telegram.ts'
 
-const token = process.env.TELEGRAM_BOT_TOKEN
+const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chatId } = process.env
 if (!token) {
   console.error('Set TELEGRAM_BOT_TOKEN (in .env.local or the environment)')
   process.exit(1)
@@ -15,30 +21,27 @@ if (!token) {
 const telegram = new TelegramApi(token)
 const me = await telegram.call<{ username: string }>('getMe')
 await telegram.call('deleteWebhook')
-await telegram.call('setMyCommands', {
-  commands: [
-    { command: 'help', description: 'Як додати фільм' },
-    { command: 'find', description: 'Знайти у списку: /find nolan' },
-    { command: 'last', description: 'Останні додані' },
-    { command: 'rate', description: 'Змінити оцінку: /rate 12 8.5' },
-    { command: 'note', description: 'Змінити нотатку: /note 12 текст' },
-    { command: 'remove', description: 'Видалити: /remove 12' },
-    { command: 'series', description: 'Додати серіал: /series Dark 9' },
-  ],
-})
-console.log(`✓ Bot @${me.username}: webhook removed, commands registered`)
+await telegram.call('setMyCommands', { commands: BOT_COMMANDS })
+await telegram.call('setMyDescription', { description: BOT_DESCRIPTION })
+await telegram.call('setMyShortDescription', { short_description: BOT_SHORT_DESCRIPTION })
+console.log(`✓ Bot @${me.username}: webhook removed, description and commands set`)
 
-// Peek without acknowledging, so the messages are still processed by the sync.
-const updates = await telegram.getUpdates()
-const chats = new Map(
-  updates.flatMap((u) => (u.message ? [[u.message.chat.id, u.message.chat] as const] : [])),
-)
-if (chats.size === 0) {
-  console.log(
-    `\nНапиши боту будь-що (https://t.me/${me.username}) і запусти цю команду ще раз, щоб побачити свій chat id.`,
-  )
+if (chatId) {
+  // Sends the help with the keyboard so the buttons show up right away.
+  await telegram.sendMessage(chatId, HELP)
+  console.log(`✓ Sent help with keyboard to chat ${chatId}`)
 } else {
-  console.log('\nChat ids (додай свій як секрет TELEGRAM_CHAT_ID):')
-  for (const [id, chat] of chats)
-    console.log(`  ${id}  ${chat.username ? `@${chat.username}` : (chat.first_name ?? '')}`)
+  // Peek without acknowledging, so the messages are still processed by the sync.
+  const updates = await telegram.getUpdates()
+  const chats = new Map(
+    updates.flatMap((u) => (u.message ? [[u.message.chat.id, u.message.chat] as const] : [])),
+  )
+  if (chats.size === 0) {
+    console.log(
+      `\nНапиши боту (https://t.me/${me.username}) і запусти ще раз, щоб побачити chat id.`,
+    )
+  }
+  for (const [id, chat] of chats) {
+    console.log(`  chat id ${id}  ${chat.username ? `@${chat.username}` : (chat.first_name ?? '')}`)
+  }
 }

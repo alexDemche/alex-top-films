@@ -8,7 +8,7 @@
 import { appendFile, writeFile } from 'node:fs/promises'
 import { createDeps } from './lib/deps.ts'
 import { execute } from './lib/execute.ts'
-import { readMovies, writeMovies } from './lib/movies-store.ts'
+import { readLibrary, writeLibrary } from './lib/movies-store.ts'
 import { parseMessage } from './lib/parse-message.ts'
 import { TelegramApi } from './lib/telegram.ts'
 
@@ -23,7 +23,7 @@ const deps = createDeps()
 const updates = await telegram.getUpdates()
 console.log(`Received ${updates.length} update(s)`)
 
-let movies = await readMovies()
+let library = await readLibrary()
 const changes: string[] = []
 const replies: Array<{ chatId: number; text: string; replyTo: number }> = []
 
@@ -35,10 +35,10 @@ for (const update of updates) {
     continue
   }
   try {
-    const result = await execute(parseMessage(message.text), movies, deps)
-    movies = result.movies
+    const result = await execute(parseMessage(message.text), library, deps)
+    library = result.library
     if (result.change) changes.push(result.change)
-    const suffix = result.change ? '\n\n⏳ Сайт оновиться за 1–2 хв.' : ''
+    const suffix = result.change ? '\n\n⏳ На сайті зʼявиться за 1–2 хв.' : ''
     replies.push({
       chatId: message.chat.id,
       text: result.reply + suffix,
@@ -55,7 +55,7 @@ for (const update of updates) {
 }
 
 if (changes.length) {
-  await writeMovies(movies)
+  await writeLibrary(library)
   const subject =
     changes.length === 1
       ? `movies: ${changes[0]}`

@@ -1,2 +1,3 @@
 export { MovieDialog } from './MovieDialog'
-export { useSelectedMovie } from './useSelectedMovie'
+export { useSelectedTitle } from './useSelectedTitle'
+export { titleHref } from './titleParam'

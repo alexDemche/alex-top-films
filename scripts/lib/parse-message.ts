@@ -2,34 +2,54 @@ import type { MediaType } from '../../src/entities/movie/types.ts'
 
 export type TmdbRef = { type: 'movie' | 'tv'; id: number }
 
+/** What identifies a title in a message: free text and/or a link. */
+export interface TitleQuery {
+  query: string
+  year?: number
+  mediaType?: MediaType
+  imdbId?: string
+  tmdb?: TmdbRef
+}
+
 export type Command =
-  | {
-      kind: 'add'
-      query: string
-      rating: number
-      year?: number
-      note?: string
-      mediaType?: MediaType
-      imdbId?: string
-      tmdb?: TmdbRef
-    }
+  | ({ kind: 'add'; rating: number; note?: string } & TitleQuery)
+  | ({ kind: 'later-add'; note?: string } & TitleQuery)
+  | { kind: 'later-list' }
+  | { kind: 'later-remove'; id: number }
+  | { kind: 'seen'; id: number; rating: number; note?: string }
   | { kind: 'rate'; id: number; rating: number }
   | { kind: 'note'; id: number; note: string }
   | { kind: 'remove'; id: number }
   | { kind: 'find'; query: string }
   | { kind: 'last' }
+  | { kind: 'site' }
   | { kind: 'help' }
   | { kind: 'error'; message: string }
+
+/** Reply-keyboard buttons. Telegram sends the button text as a message. */
+export const BUTTONS = {
+  help: '📖 Як додати',
+  later: '👀 Подивитись потім',
+  last: '🕐 Останні',
+  site: '🌐 Сайт',
+} as const
 
 const RATING = String.raw`(\d{1,2}(?:[.,]\d)?)(?:\s*\/\s*10)?(?:\s*(?:бал(?:и|ів|а)?|б\.?|points?|pts|⭐️?|★))?`
 const NOTE_SEPARATOR = String.raw`(?:\s*[—–\-|:]\s*|\s*\n\s*)`
 const ADD_PATTERN = new RegExp(String.raw`^([\s\S]+?)\s+${RATING}(?:${NOTE_SEPARATOR}([\s\S]+))?$`)
+/** Without a rating, ":" and "-" inside titles are common, so only clear separators split the note. */
+const LATER_NOTE = /^([\s\S]+?)(?:\s+[—–|]\s*|\s+-\s+|\s*\n\s*)([\s\S]+)$/
 
 const SERIES_PREFIX = /^(?:серіал|сериал|series|tv|show)\s*[:\-—]?\s+/i
 const MOVIE_PREFIX = /^(?:фільм|фильм|movie|film)\s*[:\-—]?\s+/i
+const LATER_PREFIX =
+  /^(?:подивитис[ья]\s+потім|потім|later|watch\s+later|хочу\s+подивитис[ья])\s*[:\-—]?\s+/i
 const IMDB_ID = /\b(tt\d{6,})\b/
 const TMDB_URL = /themoviedb\.org\/(movie|tv)\/(\d+)/
 const URL_PATTERN = /https?:\/\/\S+/g
+
+const BAD_FORMAT =
+  'Не бачу оцінки. Формат: «Назва [рік] оцінка — нотатка», напр. «Інтерстеллар 9.5 — космос».\nЩоб зберегти на потім: «потім Інтерстеллар».'
 
 export function parseRating(raw: string): number | null {
   const n = Number(raw.replace(',', '.'))
@@ -44,15 +64,25 @@ function parseId(raw: string | undefined): number | null {
 /**
  * Parses a free-form message (Telegram or CLI) into a command.
  *
- *   Interstellar 9.5
- *   Інтерстеллар 2014 9 — космос і батьківська любов
- *   серіал Lost 9 | острів і загадки
- *   https://www.imdb.com/title/tt0816692/ 9
- *   /rate 12 8.5 · /note 12 текст · /remove 12 · /find nolan · /last · /help
+ *   Інтерстеллар 2014 9 — космос          → add to watched with my rating
+ *   потім Дюна — радили друзі             → add to "watch later"
+ *   /seen 3 9 — шедевр                    → move watch-later #3 to watched
+ *   /rate 12 8.5 · /note 12 текст · /remove 12 · /find nolan · /last · /later · /unlater 3
  */
 export function parseMessage(input: string): Command {
   const text = input.trim()
   if (!text) return { kind: 'help' }
+
+  switch (text) {
+    case BUTTONS.help:
+      return { kind: 'help' }
+    case BUTTONS.later:
+      return { kind: 'later-list' }
+    case BUTTONS.last:
+      return { kind: 'last' }
+    case BUTTONS.site:
+      return { kind: 'site' }
+  }
 
   const commandMatch = /^\/(\w+)(?:@\w+)?(?:\s+([\s\S]*))?$/.exec(text)
   const command = commandMatch?.[1]?.toLowerCase()
@@ -60,16 +90,34 @@ export function parseMessage(input: string): Command {
 
   switch (command) {
     case undefined:
-      return parseAdd(text)
+      return LATER_PREFIX.test(text) ? parseLater(text.replace(LATER_PREFIX, '')) : parseAdd(text)
     case 'start':
     case 'help':
       return { kind: 'help' }
+    case 'site':
+      return { kind: 'site' }
     case 'add':
     case 'movie':
       return args ? parseAdd(args, command === 'movie' ? 'movie' : undefined) : { kind: 'help' }
     case 'series':
     case 'tv':
       return args ? parseAdd(args, 'series') : { kind: 'help' }
+    case 'later':
+      return args ? parseLater(args) : { kind: 'later-list' }
+    case 'unlater': {
+      const id = parseId(args)
+      return id ? { kind: 'later-remove', id } : { kind: 'error', message: 'Формат: /unlater 3' }
+    }
+    case 'seen':
+    case 'watched': {
+      const [, rawId, rawRating, note] =
+        new RegExp(String.raw`^(\S+)\s+${RATING}(?:${NOTE_SEPARATOR}([\s\S]+))?$`).exec(args) ?? []
+      const id = parseId(rawId)
+      const rating = rawRating ? parseRating(rawRating) : null
+      return id && rating !== null
+        ? { kind: 'seen', id, rating, ...(note?.trim() && { note: note.trim() }) }
+        : { kind: 'error', message: 'Формат: /seen 3 9 — нотатка (3 — номер у списку «потім»)' }
+    }
     case 'last':
       return { kind: 'last' }
     case 'find':
@@ -102,58 +150,61 @@ export function parseMessage(input: string): Command {
   }
 }
 
-function parseAdd(text: string, forcedType?: MediaType): Command {
-  let body = text
-  let mediaType = forcedType
-  if (SERIES_PREFIX.test(body)) {
-    mediaType = 'series'
-    body = body.replace(SERIES_PREFIX, '')
-  } else if (MOVIE_PREFIX.test(body)) {
-    mediaType = 'movie'
-    body = body.replace(MOVIE_PREFIX, '')
-  }
+function splitMediaPrefix(
+  text: string,
+  forced?: MediaType,
+): { body: string; mediaType?: MediaType } {
+  if (SERIES_PREFIX.test(text))
+    return { body: text.replace(SERIES_PREFIX, ''), mediaType: 'series' }
+  if (MOVIE_PREFIX.test(text)) return { body: text.replace(MOVIE_PREFIX, ''), mediaType: 'movie' }
+  return { body: text, ...(forced && { mediaType: forced }) }
+}
 
-  const match = ADD_PATTERN.exec(body)
-  const rating = match?.[2] ? parseRating(match[2]) : null
-  if (!match?.[1] || rating === null) {
-    return {
-      kind: 'error',
-      message:
-        'Не бачу оцінки. Формат: «Назва [рік] оцінка — нотатка», напр. «Інтерстеллар 9.5 — космос»',
-    }
-  }
-
-  let head = match[1].trim()
-  const note = match[3]?.trim() || undefined
-
-  const imdbId = IMDB_ID.exec(head)?.[1]
-  const tmdbMatch = TMDB_URL.exec(head)
+/** Extracts links, a trailing year and the free-text title. */
+function parseTitle(raw: string, mediaType?: MediaType): TitleQuery | null {
+  const imdbId = IMDB_ID.exec(raw)?.[1]
+  const tmdbMatch = TMDB_URL.exec(raw)
   const tmdb: TmdbRef | undefined = tmdbMatch
     ? { type: tmdbMatch[1] as 'movie' | 'tv', id: Number(tmdbMatch[2]) }
     : undefined
-  head = head.replace(URL_PATTERN, ' ').replace(IMDB_ID, ' ').replace(/\s+/g, ' ').trim()
+  let query = raw.replace(URL_PATTERN, ' ').replace(IMDB_ID, ' ').replace(/\s+/g, ' ').trim()
 
   let year: number | undefined
-  const yearMatch = /^(.+?)\s+\(?((?:18|19|20)\d{2})\)?$/.exec(head)
+  const yearMatch = /^(.+?)\s+\(?((?:18|19|20)\d{2})\)?$/.exec(query)
   if (yearMatch?.[1] && yearMatch[2]) {
-    head = yearMatch[1].trim()
+    query = yearMatch[1].trim()
     year = Number(yearMatch[2])
   }
 
-  if (!head && !imdbId && !tmdb) {
-    return { kind: 'error', message: 'Не бачу назви фільму.' }
-  }
-
-  if (tmdb) mediaType ??= tmdb.type === 'tv' ? 'series' : 'movie'
+  if (!query && !imdbId && !tmdb) return null
+  const type = mediaType ?? (tmdb ? (tmdb.type === 'tv' ? 'series' : 'movie') : undefined)
 
   return {
-    kind: 'add',
-    query: head,
-    rating,
+    query,
     ...(year !== undefined && { year }),
-    ...(note && { note }),
-    ...(mediaType && { mediaType }),
+    ...(type && { mediaType: type }),
     ...(imdbId && { imdbId }),
     ...(tmdb && { tmdb }),
   }
+}
+
+function parseAdd(text: string, forcedType?: MediaType): Command {
+  const { body, mediaType } = splitMediaPrefix(text, forcedType)
+  const match = ADD_PATTERN.exec(body)
+  const rating = match?.[2] ? parseRating(match[2]) : null
+  if (!match?.[1] || rating === null) return { kind: 'error', message: BAD_FORMAT }
+
+  const title = parseTitle(match[1], mediaType)
+  if (!title) return { kind: 'error', message: 'Не бачу назви фільму.' }
+  const note = match[3]?.trim()
+  return { kind: 'add', ...title, rating, ...(note && { note }) }
+}
+
+function parseLater(text: string): Command {
+  const { body, mediaType } = splitMediaPrefix(text.trim())
+  const match = LATER_NOTE.exec(body)
+  const title = parseTitle(match?.[1] ?? body, mediaType)
+  if (!title) return { kind: 'error', message: 'Напиши назву: «потім Дюна»' }
+  const note = match?.[2]?.trim()
+  return { kind: 'later-add', ...title, ...(note && { note }) }
 }

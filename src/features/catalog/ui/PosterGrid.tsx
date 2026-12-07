@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import type { Movie } from '@/entities/movie'
+import type { Title } from '@/entities/movie'
 import { useI18n } from '@/shared/i18n'
 import { PosterCard } from './PosterCard'
 
 const PAGE_SIZE = 24
 
 interface PosterGridProps {
-  movies: readonly Movie[]
+  movies: readonly Title[]
   ranked: boolean
-  onOpen: (movie: Movie) => void
+  onOpen: (movie: Title) => void
 }
 
 export function PosterGrid({ movies, ranked, onOpen }: PosterGridProps) {

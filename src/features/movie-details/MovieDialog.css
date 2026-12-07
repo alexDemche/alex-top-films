@@ -65,7 +65,8 @@
 }
 
 .movie-dialog__eyebrow {
-  color: var(--dlg-accent);
+  /* Lightened so dark genre accents stay readable on the dark surface. */
+  color: color-mix(in srgb, var(--dlg-accent) 60%, white);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;

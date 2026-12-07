@@ -56,7 +56,7 @@ jobs:
           npm run validate
           git config user.name "alex-top-films-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/movies.json
+          git add src/data/
           git commit -F "$RUNNER_TEMP/commit-msg.txt"
           git pull --rebase origin main
           git push origin HEAD:main

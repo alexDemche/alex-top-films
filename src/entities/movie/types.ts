@@ -28,3 +28,11 @@ export interface Movie {
   /** ISO date (YYYY-MM-DD) when the entry was added. */
   addedAt?: string
 }
+
+/** A title I want to watch later: same shape as Movie, without my rating. `note` = why. */
+export type WatchItem = Omit<Movie, 'rating'>
+
+/** Anything shown as a poster card or in the details dialog. */
+export type Title = Movie | WatchItem
+
+export const isRated = (title: Title): title is Movie => 'rating' in title

@@ -1,17 +1,18 @@
-import type { Movie } from '@/entities/movie'
+import type { Title } from '@/entities/movie'
+import { titleParam } from './titleParam'
 
-export function movieUrl(movie: Movie): string {
+export function titleUrl(title: Title): string {
   const url = new URL(import.meta.env.BASE_URL, window.location.origin)
-  url.searchParams.set('film', String(movie.id))
+  url.searchParams.set(titleParam(title), String(title.id))
   return url.toString()
 }
 
-/** Native share sheet when available, otherwise copy to clipboard. Returns 'copied' when copied. */
-export async function shareMovie(movie: Movie): Promise<'shared' | 'copied' | 'failed'> {
-  const url = movieUrl(movie)
+/** Native share sheet when available, otherwise copy to clipboard. */
+export async function shareTitle(title: Title): Promise<'shared' | 'copied' | 'failed'> {
+  const url = titleUrl(title)
   if (navigator.share) {
     try {
-      await navigator.share({ title: `${movie.title} (${movie.year})`, url })
+      await navigator.share({ title: `${title.title} (${title.year})`, url })
       return 'shared'
     } catch (error) {
       if ((error as Error).name === 'AbortError') return 'shared'

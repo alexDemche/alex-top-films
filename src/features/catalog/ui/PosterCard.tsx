@@ -1,14 +1,15 @@
 import type { CSSProperties, MouseEvent } from 'react'
-import type { Movie } from '@/entities/movie'
+import { isRated, type Title } from '@/entities/movie'
+import { titleHref } from '@/features/movie-details/titleParam'
 import { useI18n } from '@/shared/i18n'
 import { Poster } from '@/shared/ui/Poster'
 import { RatingBadge } from '@/shared/ui/RatingBadge'
 import './PosterCard.css'
 
 interface PosterCardProps {
-  movie: Movie
+  movie: Title
   rank?: number
-  onOpen: (movie: Movie) => void
+  onOpen: (movie: Title) => void
 }
 
 export function PosterCard({ movie, rank, onOpen }: PosterCardProps) {
@@ -25,11 +26,17 @@ export function PosterCard({ movie, rank, onOpen }: PosterCardProps) {
       className="poster-card"
       style={{ '--card-accent': movie.accent ?? 'var(--accent)' } as CSSProperties}
     >
-      <a className="poster-card__link" href={`?film=${movie.id}`} onClick={handleClick}>
+      <a className="poster-card__link" href={titleHref(movie)} onClick={handleClick}>
         <div className="poster-card__media">
           <Poster movie={movie} sizes="(max-width: 480px) 45vw, (max-width: 900px) 30vw, 200px" />
           <div className="poster-card__badges">
-            <RatingBadge value={number(movie.rating)} label={t('myRating')} />
+            {isRated(movie) ? (
+              <RatingBadge value={number(movie.rating)} label={t('myRating')} />
+            ) : (
+              movie.imdbRating !== undefined && (
+                <RatingBadge value={number(movie.imdbRating)} label={t('imdb')} variant="imdb" />
+              )
+            )}
             {movie.mediaType === 'series' && (
               <span className="poster-card__type">{t('series')}</span>
             )}

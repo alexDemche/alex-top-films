@@ -1,6 +1,6 @@
 import type { Genre } from '../../src/entities/movie/genres.ts'
 import type { Movie } from '../../src/entities/movie/types.ts'
-import type { TmdbRef } from './parse-message.ts'
+import type { TitleQuery, TmdbRef } from './parse-message.ts'
 
 const API = 'https://api.themoviedb.org/3'
 
@@ -63,6 +63,11 @@ export function pickBest(
   )[0]
 }
 
+interface AltTitle {
+  iso_3166_1: string
+  title: string
+}
+
 interface Translation {
   iso_639_1: string
   data: { title?: string; name?: string; overview?: string }
@@ -86,18 +91,12 @@ interface Details {
   imdb_id?: string | null
   translations?: { translations: Translation[] }
   images?: { posters: Array<{ file_path: string; iso_639_1: string | null; vote_average: number }> }
+  /** Movies use `titles`, TV uses `results`. */
+  alternative_titles?: { titles?: AltTitle[]; results?: AltTitle[] }
 }
 
 /** The movie fields TMDB can fill in; rating/note/id come from the user. */
 export type TmdbMovie = Omit<Movie, 'id' | 'rating' | 'note' | 'addedAt' | 'imdbRating' | 'accent'>
-
-export interface ResolveQuery {
-  query: string
-  year?: number
-  mediaType?: Movie['mediaType']
-  imdbId?: string
-  tmdb?: TmdbRef
-}
 
 export class TmdbClient {
   private readonly token: string
@@ -125,7 +124,7 @@ export class TmdbClient {
   }
 
   /** Finds the best TMDB match for a parsed command, or null. */
-  async resolve(q: ResolveQuery): Promise<TmdbRef | null> {
+  async resolve(q: TitleQuery): Promise<TmdbRef | null> {
     if (q.tmdb) return q.tmdb
     if (q.imdbId) {
       const found = await this.get<{ movie_results: SearchResult[]; tv_results: SearchResult[] }>(
@@ -185,13 +184,16 @@ export class TmdbClient {
   async details(ref: TmdbRef): Promise<TmdbMovie> {
     const d = await this.get<Details>(`/${ref.type}/${ref.id}`, {
       language: 'en-US',
-      append_to_response: 'credits,external_ids,translations,images',
+      append_to_response: 'credits,external_ids,translations,images,alternative_titles',
       include_image_language: 'uk,en,null',
     })
 
     const translation = (lang: string) =>
       d.translations?.translations.find((t) => t.iso_639_1 === lang)?.data
     const uk = translation('uk')
+    // Some translations have an empty title; the UA alternative title often has it.
+    const alternatives = d.alternative_titles?.titles ?? d.alternative_titles?.results ?? []
+    const ukAlternative = alternatives.find((a) => a.iso_3166_1 === 'UA')?.title
     const englishTitle = d.title ?? d.name ?? d.original_title ?? d.original_name ?? 'Untitled'
     const date = d.release_date || d.first_air_date || ''
 
@@ -213,7 +215,7 @@ export class TmdbClient {
 
     return {
       mediaType: ref.type === 'tv' ? 'series' : 'movie',
-      title: (uk?.title ?? uk?.name)?.trim() || englishTitle,
+      title: (uk?.title || uk?.name || ukAlternative)?.trim() || englishTitle,
       originalTitle: englishTitle,
       year: Number(date.slice(0, 4)) || new Date().getFullYear(),
       director: people.slice(0, 3).join(', ') || 'Unknown',

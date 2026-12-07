@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { Movie } from '@/entities/movie'
+import type { Movie, Title } from '@/entities/movie'
 import { useI18n } from '@/shared/i18n'
 import { hasActiveFilters } from '../model/filters'
 import { filterMovies, getFacets } from '../model/filterMovies'
@@ -11,7 +11,7 @@ import './Catalog.css'
 
 interface CatalogProps {
   movies: readonly Movie[]
-  onOpen: (movie: Movie) => void
+  onOpen: (movie: Title) => void
 }
 
 export function Catalog({ movies, onOpen }: CatalogProps) {

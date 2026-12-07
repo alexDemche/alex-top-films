@@ -1,5 +1,7 @@
-import type { Movie } from '@/entities/movie'
-import data from './movies.json'
+import type { Movie, WatchItem } from '@/entities/movie'
+import moviesData from './movies.json'
+import watchlistData from './watchlist.json'
 
-/** Validated in CI (npm run validate) — the cast is safe at runtime. */
-export const movies = data as Movie[]
+/** Validated in CI (npm run validate) — the casts are safe at runtime. */
+export const movies = moviesData as Movie[]
+export const watchlist = watchlistData as WatchItem[]
