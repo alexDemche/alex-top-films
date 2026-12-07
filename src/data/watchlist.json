@@ -86,5 +86,28 @@
     "imdbId": "tt0381940",
     "accent": "#8a5a44",
     "addedAt": "2026-12-07"
+  },
+  {
+    "id": 5,
+    "mediaType": "series",
+    "title": "Хороша донька",
+    "originalTitle": "The Good Daughter",
+    "year": 2026,
+    "director": "Karin Slaughter",
+    "genres": [
+      "Drama",
+      "Crime",
+      "Mystery"
+    ],
+    "poster": "/2pG1LXr36260W5PI90NkQcqvIox.jpg",
+    "backdrop": "/nDU6mUk4wVU1EkDkDvcLvT2UWdy.jpg",
+    "overview": {
+      "uk": "Сестри Шарлотта та Саманта Квінн уже двадцять вісім років намагаються відновити життя, зруйноване однією жахливою ніччю. Коли невелике містечко Пайквілл знову сколихує напад, Шарлотта першою опиняється на місці злочину. Як і її батько, вона стала адвокаткою, але тепер змушена зіткнутися з власними демонами. Розслідування приносить одне шокуюче відкриття за іншим, і зрештою обидві сестри починають замислюватися, чи варто було платити таку ціну за те, щоб бути хорошими доньками.",
+      "en": "Sisters Charlotte and Samantha Quinn have spent the last twenty-eight years trying to piece together the lives that were fractured by a single night of violence. When another attack splinters the small town of Pikeville, Charlotte is the first witness on the scene. Now a lawyer like her father, she’s forced to confront her own demons as the case twists through one shocking revelation after another. In the end, both she and Samantha find themselves wondering if the price of being the good daughter was worth it after all."
+    },
+    "tmdbId": 249565,
+    "imdbId": "tt31842126",
+    "accent": "#c9a227",
+    "addedAt": "2026-12-07"
   }
 ]
