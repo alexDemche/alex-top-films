@@ -109,5 +109,27 @@
     "imdbId": "tt3960394",
     "accent": "#c9a227",
     "addedAt": "2026-12-07"
+  },
+  {
+    "id": 7,
+    "mediaType": "movie",
+    "title": "Вантаж",
+    "originalTitle": "The Weight",
+    "year": 2026,
+    "director": "Padraic McKinley",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "poster": "/4LkMUghaEn4FPSaM5KP2o5pOUZM.jpg",
+    "backdrop": "/4klejBUCWsq2F9GHB5EH5mQdFOg.jpg",
+    "overview": {
+      "uk": "У 1933 році в Орегоні Семюеля Мерфі розлучають із донькою та відправляють до жорстокого трудового табору. Начальник табору Кленсі спокушає його достроковим звільненням, якщо він переправить золото через смертельно небезпечну дику місцевість, але серед членів групи зріє зрада, і Мерфі починає замислюватися, на що він готовий піти, щоб знову побачити свою дитину.",
+      "en": "When Samuel is torn from his daughter and sent to a brutal prison, Warden Clancy offers him a high-stakes proposition: smuggle gold out of a remote mine with a dangerous crew of prisoners and he’ll win his freedom."
+    },
+    "tmdbId": 1433583,
+    "imdbId": "tt10794054",
+    "accent": "#c9a227",
+    "addedAt": "2026-12-07"
   }
 ]
