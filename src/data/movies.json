@@ -740,5 +740,29 @@
     "note": "Пірати",
     "poster": "/wvjFt0AvZ9LY8W7yjj5sWvGOnzq.jpg",
     "accent": "#5a5e3f"
+  },
+  {
+    "id": 44,
+    "mediaType": "movie",
+    "title": "Дюна: Частина друга",
+    "originalTitle": "Dune: Part Two",
+    "year": 2024,
+    "director": "Denis Villeneuve",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "rating": 9,
+    "note": "епічно",
+    "poster": "/nYTnWYIZEtNImDs7N8gsq5xTYMx.jpg",
+    "backdrop": "/eZ239CUp1d6OryZEBPnO2n87gMG.jpg",
+    "overview": {
+      "uk": "«Дюна: Частина друга» розкаже про міфічну подорож Пола Атріда та фременів на шляху помсти заколотникам, які знищили його родину. Між коханням усього свого життя та долею відомого всесвіту він обирає боротьбу проти жахливого майбутнього, яке лиш він може передбачити.",
+      "en": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee."
+    },
+    "tmdbId": 693134,
+    "imdbId": "tt15239678",
+    "accent": "#6b8cce",
+    "addedAt": "2026-12-07"
   }
 ]
