@@ -69,7 +69,7 @@ export const HELP = `🎬 Подивився — напиши назву і св
 /find чужий — знайти фільм і дізнатись його номер
 /rate 12 8.5 — поставити фільму #12 оцінку 8.5
 /note 12 текст — змінити нотатку фільму #12
-/remove 12 — видалити фільм #12
+/remove 12 — видалити фільм #12 (бот перепитає)
 /later — показати список «потім»
 /unlater 3 — прибрати 👀 #3 зі списку «потім»
 /seen 3 9 — подивився 👀 #3, моя оцінка 9
@@ -247,6 +247,22 @@ export async function execute(
     case 'remove': {
       const movie = movieById(cmd.id)
       if (!movie) return notFound(cmd.id)
+      if (!cmd.confirmed) {
+        // Watched and watch-later numbers overlap, so never delete on the first message.
+        const queued = watchlist.find((w) => w.id === cmd.id)
+        return unchanged(
+          [
+            `⚠️ Видалити з переглянутих ${describe(movie)}?`,
+            `Якщо так, напиши: /remove ${movie.id} так`,
+            ...(queued
+              ? [
+                  '',
+                  `Хотів прибрати ${describeLater(queued)} зі списку «потім»? Тоді: /unlater ${queued.id}`,
+                ]
+              : []),
+          ].join('\n'),
+        )
+      }
       return {
         library: { movies: movies.filter((m) => m.id !== cmd.id), watchlist },
         reply: `🗑 Видалив: ${describe(movie)}`,

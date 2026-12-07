@@ -89,7 +89,11 @@ describe('execute: watched', () => {
   it('rates, annotates and removes', async () => {
     expect((await run('/rate 1 9.1')).library.movies[0]?.rating).toBe(9.1)
     expect((await run('/note 1 класика')).library.movies[0]?.note).toBe('класика')
-    expect((await run('/remove 1')).library.movies).toEqual([])
+    const ask = await run('/remove 1', library([{ ...queued, id: 1 }]))
+    expect(ask.change).toBeUndefined()
+    expect(ask.reply).toContain('/remove 1 так')
+    expect(ask.reply).toContain('/unlater 1')
+    expect((await run('/remove 1 так')).library.movies).toEqual([])
     expect((await run('/remove 99')).change).toBeUndefined()
   })
 })

@@ -72,7 +72,8 @@ describe('parseMessage: commands', () => {
       id: 12,
       note: 'Дуже атмосферно',
     })
-    expect(parseMessage('/remove 7')).toEqual({ kind: 'remove', id: 7 })
+    expect(parseMessage('/remove 7')).toEqual({ kind: 'remove', id: 7, confirmed: false })
+    expect(parseMessage('/remove 7 так')).toEqual({ kind: 'remove', id: 7, confirmed: true })
     expect(parseMessage('/find nolan')).toEqual({ kind: 'find', query: 'nolan' })
     expect(parseMessage('/last')).toEqual({ kind: 'last' })
     expect(parseMessage('/start')).toEqual({ kind: 'help' })

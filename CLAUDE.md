@@ -11,7 +11,7 @@ When the user asks to add, rate, annotate, remove, or save a film for later (`np
    `npm run film -- "Інтерстеллар 9.5 — космос"`, `npm run film -- /rate 12 8.5`, `npm run film -- /find nolan`.
    Use `/find` first if you need an id. Use `--dry-run` when the match is uncertain.
 2. Check the reply: the TMDB match (title/year/director) must be the film the user meant.
-   If wrong, `/remove <id>` and retry with a year, the English title, or an IMDb/TMDB link.
+   If wrong, `/remove <id> так` (without `так` it only asks for confirmation) and retry with a year, the English title, or an IMDb/TMDB link.
 3. Run `npm run validate`, then commit only `src/data/*.json` with a message like
    `movies: add #44 Interstellar (2014)` and push to `main` (deploy is automatic).
 4. Report the reply to the user, including the `?film=<id>` link.

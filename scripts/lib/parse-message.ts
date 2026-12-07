@@ -21,7 +21,7 @@ export type Command =
   | { kind: 'seen'; id: number; rating: number; note?: string }
   | { kind: 'rate'; id: number; rating: number }
   | { kind: 'note'; id: number; note: string }
-  | { kind: 'remove'; id: number }
+  | { kind: 'remove'; id: number; confirmed: boolean }
   | { kind: 'find'; query: string }
   | { kind: 'last' }
   | { kind: 'site' }
@@ -146,9 +146,11 @@ export function parseMessage(input: string): Command {
         : { kind: 'error', message: 'Напиши, що шукати, напр.: /find дюна' }
     case 'remove':
     case 'delete': {
-      const id = parseId(args)
+      const [rawId, ...rest] = args.split(/\s+/)
+      const id = parseId(rawId)
+      const confirmed = /^(?:так|да|yes|y|!)$/i.test(rest.join(' '))
       return id
-        ? { kind: 'remove', id }
+        ? { kind: 'remove', id, confirmed }
         : { kind: 'error', message: `Напиши номер фільму, напр.: /remove 12\n${NUMBER_HINT}` }
     }
     case 'rate': {
