@@ -21,7 +21,7 @@ export type Command =
   | { kind: 'help' }
   | { kind: 'error'; message: string }
 
-const RATING = String.raw`(\d{1,2}(?:[.,]\d)?)(?:\s*\/\s*10)?`
+const RATING = String.raw`(\d{1,2}(?:[.,]\d)?)(?:\s*\/\s*10)?(?:\s*(?:бал(?:и|ів|а)?|б\.?|points?|pts|⭐️?|★))?`
 const NOTE_SEPARATOR = String.raw`(?:\s*[—–\-|:]\s*|\s*\n\s*)`
 const ADD_PATTERN = new RegExp(String.raw`^([\s\S]+?)\s+${RATING}(?:${NOTE_SEPARATOR}([\s\S]+))?$`)
 

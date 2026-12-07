@@ -15,6 +15,8 @@ describe('parseMessage: add', () => {
     ['1917 8.5', { query: '1917', rating: 8.5 }],
     ['1917 2019 8.5', { query: '1917', year: 2019, rating: 8.5 }],
     ['Spider-Man 7', { query: 'Spider-Man', rating: 7 }],
+    ['Термінатор 2 частина 9.1 бал', { query: 'Термінатор 2 частина', rating: 9.1 }],
+    ['Чужий 8 балів — класика', { query: 'Чужий', rating: 8, note: 'класика' }],
     [
       'Blade Runner 2049 8.5 - атмосфера',
       { query: 'Blade Runner', year: 2049, rating: 8.5, note: 'атмосфера' },

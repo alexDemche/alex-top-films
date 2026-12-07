@@ -143,9 +143,15 @@ export class TmdbClient {
       return pickBest(await this.search(query, year, q.mediaType), query)
     }
     // "Blade Runner 2049" looks like title + year; fall back to the full string.
+    // Filler words people add ("Термінатор 2 частина") that TMDB titles don't have.
+    const simplified = q.query
+      .replace(/(^|\s)(?:частина|част\.|ч\.|part|серія|фільм)(?=\s|$)/giu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
     const best =
       (await attempt(q.query, q.year)) ??
-      (q.year ? await attempt(`${q.query} ${q.year}`) : undefined)
+      (q.year ? await attempt(`${q.query} ${q.year}`) : undefined) ??
+      (simplified && simplified !== q.query ? await attempt(simplified, q.year) : undefined)
     if (!best) return null
     const type =
       best.media_type === 'tv' || (!best.media_type && q.mediaType === 'series') ? 'tv' : 'movie'
