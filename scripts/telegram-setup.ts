@@ -52,8 +52,15 @@ const chatIds = collectChatIds(process.env)
 if (chatIds.length) {
   // Sends the help with the keyboard so the buttons show up right away.
   for (const id of chatIds) {
-    await telegram.sendMessage(id, HELP)
-    console.log(`✓ Sent help with keyboard to chat ${id}`)
+    try {
+      await telegram.sendMessage(id, HELP)
+      console.log(`✓ Sent help with keyboard to chat ${id}`)
+    } catch {
+      // Bots can't message people who never pressed Start.
+      console.log(
+        `• Chat ${id}: не вдалося написати — людина ще не натиснула Start у боті (доступ уже є)`,
+      )
+    }
   }
 } else {
   console.log(`\nНапиши боту (https://t.me/${me.username}) і візьми chat id з:`)
