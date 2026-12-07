@@ -45,7 +45,7 @@ https://www.imdb.com/title/tt0816692/ 9
 
 ### 1. Через Telegram
 
-Пишеш боту (внизу є кнопки: «Подивитись потім», «Останні», «Як додати», «Сайт»), а GitHub Action кожні ~10–15 хв забирає повідомлення, оновлює `src/data/movies.json`, комітить і деплоїть сайт. Бот відповідає посиланням на картку.
+Пишеш боту (внизу є кнопки: «Подивитись потім», «Останні», «Як додати», «Сайт»). Telegram одразу передає повідомлення в Cloudflare Worker, той знаходить фільм у TMDB, комітить `src/data/*.json` у GitHub і за кілька секунд відповідає посиланням на картку. Коміт запускає деплой, і сайт оновлюється за 1–2 хв.
 
 ### 2. Через Claude Code
 
@@ -64,18 +64,18 @@ git commit -am "movies: add Interstellar" && git push
 1. **TMDB:** зареєструйся на themoviedb.org → Settings → API → скопіюй _API Read Access Token_.
 2. **OMDb** (необов'язково, для рейтингу IMDb): безкоштовний ключ на omdbapi.com.
 3. **Telegram-бот:** у [@BotFather](https://t.me/BotFather) → `/newbot` → отримаєш токен.
-4. Створи `.env.local` за зразком `.env.example`, напиши боту будь-що і запусти:
+4. **GitHub token:** Settings → Developer settings → Fine-grained tokens → доступ лише до цього репозиторію, _Contents: Read and write_.
+5. Заповни `.env.local` за зразком `.env.example` (`TELEGRAM_WEBHOOK_SECRET` — будь-який випадковий рядок, напр. `openssl rand -hex 32`).
+6. Cloudflare Worker:
    ```bash
-   npm run telegram:setup   # опис, меню команд, кнопки; без TELEGRAM_CHAT_ID — показує chat id
+   npx wrangler login       # один раз, відкриє браузер
+   npm run worker:deploy    # покаже URL воркера → впиши його в TELEGRAM_WEBHOOK_URL
+   npm run worker:secrets   # завантажує секрети з .env.local
+   npm run telegram:setup   # опис, команди, кнопки і webhook на воркер
    ```
-5. Додай секрети в GitHub (**Settings → Secrets and variables → Actions**) або через CLI:
-   ```bash
-   gh secret set TMDB_API_KEY
-   gh secret set OMDB_API_KEY
-   gh secret set TELEGRAM_BOT_TOKEN
-   gh secret set TELEGRAM_CHAT_ID
-   ```
-6. Перевір: **Actions → Telegram sync → Run workflow**.
+
+Після зміни логіки бота (`scripts/lib/*`, `worker/*`) треба знову виконати `npm run worker:deploy`.
+Логи воркера дивись через `npx wrangler tail -c worker/wrangler.toml`.
 
 Бот виконує команди лише з чату `TELEGRAM_CHAT_ID`, повідомлення від інших ігноруються.
 
@@ -109,7 +109,9 @@ scripts/
 ├── lib/execute.ts        # виконання команд над списком
 ├── lib/tmdb.ts           # TMDB + OMDb
 ├── film.ts               # CLI
-└── telegram-sync.ts      # polling бота з GitHub Actions
+├── enrich.ts             # дотягнути з TMDB backdrop/опис/ID
+└── telegram-setup.ts     # опис, команди, кнопки, webhook
+worker/src/               # Cloudflare Worker: webhook → команда → коміт у GitHub
 ```
 
 **Принципи:**
@@ -122,8 +124,7 @@ scripts/
 
 ### CI/CD
 
-| Workflow       | Коли               | Що робить                    |
-| -------------- | ------------------ | ---------------------------- |
-| `ci.yml`       | PR / не-main гілки | check + format + build       |
-| `deploy.yml`   | push у main        | check → build → GitHub Pages |
-| `telegram.yml` | кожні 10 хв        | бот → коміт → деплой         |
+| Workflow     | Коли               | Що робить                    |
+| ------------ | ------------------ | ---------------------------- |
+| `ci.yml`     | PR / не-main гілки | check + format + build       |
+| `deploy.yml` | push у main        | check → build → GitHub Pages |

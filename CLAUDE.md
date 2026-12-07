@@ -31,4 +31,5 @@ Requires `TMDB_API_KEY` in `.env.local` (see `.env.example`). If missing, ask th
 - Scripts run with Node's native TS stripping: relative imports need `.ts` extensions, and only erasable syntax is allowed (no enums).
 - Code shared with scripts (`src/entities/movie/{types,genres,schema}.ts`) must not use the `@/` alias.
 - `movies.json` / `watchlist.json` are machine-formatted by `scripts/lib/movies-store.ts`; don't run Prettier on them.
-- After changing bot texts/commands in `scripts/lib/telegram.ts`, run `npm run telegram:setup` to push them to Telegram.
+- The Telegram bot runs as a Cloudflare Worker (`worker/`, webhook) and reuses `scripts/lib/*`. After changing bot logic run `npm run worker:deploy`; after changing texts/commands in `scripts/lib/telegram.ts` also run `npm run telegram:setup`.
+- `scripts/lib/{library,execute,parse-message,tmdb,telegram,deps}.ts` must stay free of Node APIs (they run in the Worker); file I/O lives in `movies-store.ts`.

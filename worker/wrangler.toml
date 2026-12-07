@@ -1,0 +1,15 @@
+# Telegram webhook → TMDB → GitHub commit. Deploy: npm run worker:deploy
+name = "alex-top-films-bot"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+[vars]
+GITHUB_REPO = "alexDemche/alex-top-films"
+GITHUB_BRANCH = "main"
+
+# Secrets (wrangler secret put / npm run worker:secrets):
+# TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, TELEGRAM_WEBHOOK_SECRET,
+# TMDB_API_KEY, GITHUB_TOKEN, [OMDB_API_KEY]
+
+[observability]
+enabled = true

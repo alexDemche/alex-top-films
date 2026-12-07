@@ -1,6 +1,6 @@
 import type { Genre } from '../../src/entities/movie/genres.ts'
 import type { Movie, WatchItem } from '../../src/entities/movie/types.ts'
-import { nextId, type Library } from './movies-store.ts'
+import { nextId, type Library } from './library.ts'
 import type { Command, TmdbRef, TitleQuery } from './parse-message.ts'
 import type { TmdbMovie } from './tmdb.ts'
 
@@ -41,7 +41,7 @@ const ACCENTS: Partial<Record<Genre, string>> = {
   Drama: '#c9a227',
 }
 
-export const DELAY_NOTE = '⏳ Я відповідаю раз на ~10–15 хв, сайт оновлюється ще через 1–2 хв.'
+export const DELAY_NOTE = '⚡ Відповідаю за кілька секунд, сайт оновлюється ще через 1–2 хв.'
 
 export const HELP = `🎬 Подивився — напиши назву і свою оцінку:
 

@@ -15,7 +15,7 @@ const dryRun = args.includes('--dry-run')
 const text = args.filter((a) => a !== '--dry-run').join(' ')
 
 const library = await readLibrary()
-const result = await execute(parseMessage(text), library, createDeps())
+const result = await execute(parseMessage(text), library, createDeps(process.env))
 console.log(result.reply)
 
 if (result.change && !dryRun) {
