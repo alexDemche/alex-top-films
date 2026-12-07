@@ -56,7 +56,9 @@ const TMDB_URL = /themoviedb\.org\/(movie|tv)\/(\d+)/
 const URL_PATTERN = /https?:\/\/\S+/g
 
 const BAD_FORMAT =
-  'Не бачу оцінки. Формат: «Назва [рік] оцінка — нотатка», напр. «Інтерстеллар 9.5 — космос».\nЩоб зберегти на потім: «потім Інтерстеллар».'
+  'Не бачу оцінки 🤔\nНапиши назву й оцінку від 0 до 10, напр.: «Дюна 9»\nХочеш зберегти на потім? Почни зі слова «потім»: «потім Дюна»'
+
+const NUMBER_HINT = 'Номер фільму можна дізнатись через /find назва'
 
 export function parseRating(raw: string): number | null {
   const n = Number(raw.replace(',', '.'))
@@ -113,7 +115,13 @@ export function parseMessage(input: string): Command {
       return args ? parseLater(args) : { kind: 'later-list' }
     case 'unlater': {
       const id = parseId(args)
-      return id ? { kind: 'later-remove', id } : { kind: 'error', message: 'Формат: /unlater 3' }
+      return id
+        ? { kind: 'later-remove', id }
+        : {
+            kind: 'error',
+            message:
+              'Напиши номер зі списку «потім», напр.: /unlater 3\nНомери видно в /later (👀 #3)',
+          }
     }
     case 'seen':
     case 'watched': {
@@ -123,7 +131,11 @@ export function parseMessage(input: string): Command {
       const rating = rawRating ? parseRating(rawRating) : null
       return id && rating !== null
         ? { kind: 'seen', id, rating, ...(note?.trim() && { note: note.trim() }) }
-        : { kind: 'error', message: 'Формат: /seen 3 9 — нотатка (3 — номер у списку «потім»)' }
+        : {
+            kind: 'error',
+            message:
+              'Формат: /seen 3 9 — тут 3 це номер у списку «потім» (👀 #3), а 9 — твоя оцінка.\nАбо просто напиши назву й оцінку: «Дюна 9».',
+          }
     }
     case 'last':
       return { kind: 'last' }
@@ -131,11 +143,13 @@ export function parseMessage(input: string): Command {
     case 'search':
       return args
         ? { kind: 'find', query: args }
-        : { kind: 'error', message: 'Напиши, що шукати: /find nolan' }
+        : { kind: 'error', message: 'Напиши, що шукати, напр.: /find дюна' }
     case 'remove':
     case 'delete': {
       const id = parseId(args)
-      return id ? { kind: 'remove', id } : { kind: 'error', message: 'Формат: /remove 12' }
+      return id
+        ? { kind: 'remove', id }
+        : { kind: 'error', message: `Напиши номер фільму, напр.: /remove 12\n${NUMBER_HINT}` }
     }
     case 'rate': {
       const [rawId, rawRating] = args.split(/\s+/)
@@ -143,17 +157,23 @@ export function parseMessage(input: string): Command {
       const rating = rawRating ? parseRating(rawRating) : null
       return id && rating !== null
         ? { kind: 'rate', id, rating }
-        : { kind: 'error', message: 'Формат: /rate 12 8.5' }
+        : {
+            kind: 'error',
+            message: `Напиши номер фільму й нову оцінку, напр.: /rate 12 8.5\n${NUMBER_HINT}`,
+          }
     }
     case 'note': {
       const [, rawId, note] = /^(\S+)\s+([\s\S]+)$/.exec(args) ?? []
       const id = parseId(rawId)
       return id && note
         ? { kind: 'note', id, note: note.trim() }
-        : { kind: 'error', message: 'Формат: /note 12 текст нотатки' }
+        : {
+            kind: 'error',
+            message: `Напиши номер фільму й текст, напр.: /note 12 дуже атмосферно\n${NUMBER_HINT}`,
+          }
     }
     default:
-      return { kind: 'error', message: `Невідома команда /${command}. Напиши /help` }
+      return { kind: 'error', message: `Не знаю команди /${command}. Усі команди — /help` }
   }
 }
 
@@ -211,7 +231,7 @@ function parseAdd(text: string, forcedType?: MediaType): Command {
   if (!match?.[1] || rating === null) return { kind: 'error', message: BAD_FORMAT }
 
   const title = parseTitle(match[1], hint)
-  if (!title) return { kind: 'error', message: 'Не бачу назви фільму.' }
+  if (!title) return { kind: 'error', message: 'Не бачу назви фільму. Напиши, напр.: «Дюна 9»' }
   const note = match[3]?.trim()
   return { kind: 'add', ...title, rating, ...(note && { note }) }
 }
@@ -220,7 +240,8 @@ function parseLater(text: string): Command {
   const { body, ...hint } = splitMediaPrefix(text.trim())
   const match = LATER_NOTE.exec(body)
   const title = parseTitle(match?.[1] ?? body, hint)
-  if (!title) return { kind: 'error', message: 'Напиши назву: «потім Дюна»' }
+  if (!title)
+    return { kind: 'error', message: 'Напиши назву після слова «потім», напр.: «потім Дюна»' }
   const note = match?.[2]?.trim()
   return { kind: 'later-add', ...title, ...(note && { note }) }
 }

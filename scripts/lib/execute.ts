@@ -1,4 +1,4 @@
-import type { Genre } from '../../src/entities/movie/genres.ts'
+import { GENRE_LABELS, type Genre } from '../../src/entities/movie/genres.ts'
 import type { Movie, WatchItem } from '../../src/entities/movie/types.ts'
 import { nextId, type Library } from './library.ts'
 import type { Command, TmdbRef, TitleQuery } from './parse-message.ts'
@@ -57,21 +57,23 @@ export const HELP = `🎬 Подивився — напиши назву і св
 потім Дюна
 потім серіал Dark — радили друзі
 
-Коли подивишся: /seen 3 9 — нотатка
-(3 — номер у списку «потім»)
+✅ Подивився щось зі списку «потім»? Просто напиши назву й оцінку, як завжди («Дюна 9»), і бот сам перенесе фільм у переглянуті.
 
 Формат: назва [рік] оцінка — нотатка
 Постер, рік, режисер, жанри та IMDb підтягнуться самі.
 Рік додавай, якщо є кілька фільмів з такою назвою.
 
-Команди:
-/later — список «подивитись потім»
-/unlater 3 — прибрати зі списку «потім»
-/find nolan — знайти (покаже номер)
+🔢 Номери: у кожного фільму є номер, бот показує його у відповідях, напр. «#12 Чужий». У списку «потім» номери свої: «👀 #3 Дюна».
+
+Команди (12 і 3 — номери з прикладу вище):
+/find чужий — знайти фільм і дізнатись його номер
+/rate 12 8.5 — поставити фільму #12 оцінку 8.5
+/note 12 текст — змінити нотатку фільму #12
+/remove 12 — видалити фільм #12
+/later — показати список «потім»
+/unlater 3 — прибрати 👀 #3 зі списку «потім»
+/seen 3 9 — подивився 👀 #3, моя оцінка 9
 /last — останні переглянуті
-/rate 12 8.5 — змінити оцінку
-/note 12 текст — змінити нотатку
-/remove 12 — видалити
 
 ${DELAY_NOTE}`
 
@@ -84,6 +86,9 @@ const kindWord = (m: WatchItem) => {
   if (m.genres.includes('Animation')) return series ? 'мультсеріал' : 'мультфільм'
   return series ? 'серіал' : 'фільм'
 }
+const genresUk = (genres: readonly Genre[]) => genres.map((g) => GENRE_LABELS[g].uk).join(', ')
+const details = (m: WatchItem) =>
+  `🎬 ${m.director} · ${genresUk(m.genres)}${m.imdbRating ? ` · IMDb ${fmt(m.imdbRating)}` : ''}`
 const describeLater = (m: WatchItem) => `👀 #${m.id} ${name(m)}`
 
 const normalize = (s: string) =>
@@ -120,9 +125,10 @@ export async function execute(
   const unchanged = (reply: string): ExecuteResult => ({ library, reply })
   const movieById = (id: number) => movies.find((m) => m.id === id)
   const laterById = (id: number) => watchlist.find((m) => m.id === id)
-  const notFound = (id: number) => unchanged(`🤷 Немає запису #${id}. Знайди номер через /find`)
+  const notFound = (id: number) =>
+    unchanged(`🤷 Не знайшов фільм з номером #${id}.\nДізнатись номер: /find назва`)
   const notInLater = (id: number) =>
-    unchanged(`🤷 У списку «потім» немає #${id}. Подивись список: /later`)
+    unchanged(`🤷 У списку «потім» немає номера 👀 #${id}.\nПодивитись список: /later`)
   const replaceMovie = (updated: Movie) => movies.map((m) => (m.id === updated.id ? updated : m))
 
   /** TMDB lookup shared by "add" and "later-add". */
@@ -130,7 +136,7 @@ export async function execute(
     if (!deps.catalog) return '⚠️ TMDB_API_KEY не налаштовано — не можу знайти фільм.'
     const ref = await deps.catalog.resolve(query)
     if (!ref) {
-      return `🔎 Не знайшов «${query.query || query.imdbId}» на TMDB. Спробуй англійську назву, рік або посилання IMDb/TMDB.`
+      return `🔎 Не знайшов «${query.query || query.imdbId}».\nПеревір, чи немає описки в назві, або спробуй: назву англійською, додати рік («Дюна 2021 9») або встав посилання з IMDb.`
     }
     return deps.catalog.details(ref)
   }
@@ -161,7 +167,9 @@ export async function execute(
       return unchanged(`⚠️ ${cmd.message}`)
 
     case 'site':
-      return unchanged(`🌐 Сайт: ${deps.siteUrl}\n👀 Подивитись потім: ${deps.siteUrl}?list=later`)
+      return unchanged(
+        `🌐 Наш сайт: ${deps.siteUrl}\n👀 Список «потім»: ${deps.siteUrl}?list=later`,
+      )
 
     case 'find': {
       const q = normalize(cmd.query)
@@ -171,19 +179,25 @@ export async function execute(
         ...movies.filter(matches).map(describe),
         ...watchlist.filter(matches).map(describeLater),
       ]
+      if (!lines.length) return unchanged(`🤷 Нічого не знайшов за «${cmd.query}»`)
       return unchanged(
-        lines.length ? lines.slice(0, 20).join('\n') : `🤷 Нічого не знайшов за «${cmd.query}»`,
+        [
+          '🔎 Знайшов:',
+          ...lines.slice(0, 20),
+          '',
+          'Номер (#12) потрібен для /rate, /note, /remove.',
+        ].join('\n'),
       )
     }
 
     case 'last': {
       const last = [...movies].sort((a, b) => b.id - a.id).slice(0, 7)
-      return unchanged(last.map(describe).join('\n'))
+      return unchanged(['🕐 Останні переглянуті:', ...last.map(describe)].join('\n'))
     }
 
     case 'later-list': {
       if (!watchlist.length) {
-        return unchanged('👀 Список «потім» порожній.\nДодати: потім Дюна')
+        return unchanged('👀 Список «потім» поки порожній.\nЩоб додати, напиши: «потім Дюна»')
       }
       const items = [...watchlist].sort((a, b) => a.id - b.id).map(describeLater)
       return unchanged(
@@ -192,7 +206,8 @@ export async function execute(
           '',
           ...items,
           '',
-          `Подивився? /seen ${watchlist[0]?.id ?? 1} 9 — нотатка`,
+          'Подивились? Напиши назву й оцінку, напр. «Дюна 9».',
+          'Прибрати зі списку: /unlater номер',
           `🌐 ${deps.siteUrl}?list=later`,
         ].join('\n'),
       )
@@ -220,7 +235,7 @@ export async function execute(
           movies: [...movies, movie],
           watchlist: watchlist.filter((m) => m.id !== cmd.id),
         },
-        reply: `✅ Переніс у переглянуті: ${describe(movie)}\n🔗 ${deps.siteUrl}?film=${movie.id}`,
+        reply: `✅ Переніс у переглянуті: ${describe(movie)}\n🔗 На сайті: ${deps.siteUrl}?film=${movie.id}`,
         change: `seen #${movie.id} ${movie.originalTitle} (${movie.year})`,
       }
     }
@@ -230,7 +245,7 @@ export async function execute(
       if (!movie) return notFound(cmd.id)
       return {
         library: { movies: movies.filter((m) => m.id !== cmd.id), watchlist },
-        reply: `🗑 Видалив ${describe(movie)}`,
+        reply: `🗑 Видалив: ${describe(movie)}`,
         change: `remove #${movie.id} ${movie.originalTitle} (${movie.year})`,
       }
     }
@@ -241,7 +256,7 @@ export async function execute(
       const updated = { ...movie, rating: cmd.rating }
       return {
         library: { movies: replaceMovie(updated), watchlist },
-        reply: `⭐ ${describe(updated)} (було ${fmt(movie.rating)})`,
+        reply: `⭐ Нова оцінка: ${describe(updated)} (було ${fmt(movie.rating)})`,
         change: `rate #${movie.id} ${movie.originalTitle} → ${fmt(cmd.rating)}`,
       }
     }
@@ -251,7 +266,7 @@ export async function execute(
       if (!movie) return notFound(cmd.id)
       return {
         library: { movies: replaceMovie({ ...movie, note: cmd.note }), watchlist },
-        reply: `📝 Оновив нотатку для ${describe(movie)}`,
+        reply: `📝 Оновив нотатку: ${describe(movie)}`,
         change: `note #${movie.id} ${movie.originalTitle}`,
       }
     }
@@ -260,9 +275,9 @@ export async function execute(
       const found = await lookup(cmd)
       if (typeof found === 'string') return unchanged(found)
       const seen = findDuplicate(movies, found)
-      if (seen) return unchanged(`ℹ️ Ти вже дивився: ${describe(seen)}`)
+      if (seen) return unchanged(`ℹ️ Цей фільм уже є в переглянутих: ${describe(seen)}`)
       const queued = findDuplicate(watchlist, found)
-      if (queued) return unchanged(`ℹ️ Вже є у списку «потім»: ${describeLater(queued)}`)
+      if (queued) return unchanged(`ℹ️ Він уже є у списку «потім»: ${describeLater(queued)}`)
 
       const item: WatchItem = {
         ...(await enrich(found, cmd)),
@@ -273,9 +288,10 @@ export async function execute(
         library: { movies, watchlist: [...watchlist, item] },
         reply: [
           `👀 Зберіг на потім: #${item.id} ${name(item)}`,
-          `🎬 ${item.director} · ${item.genres.join(', ')}${item.imdbRating ? ` · IMDb ${fmt(item.imdbRating)}` : ''}`,
-          `Подивишся — напиши: /seen ${item.id} 9`,
-          `Не той? /unlater ${item.id}`,
+          details(item),
+          '',
+          `Коли подивитесь — напиши назву й оцінку: «${item.title} 9»`,
+          `Знайшов не той фільм? Прибрати: /unlater ${item.id}`,
         ].join('\n'),
         change: `later #${item.id} ${item.originalTitle} (${item.year})`,
       }
@@ -287,7 +303,7 @@ export async function execute(
       const duplicate = findDuplicate(movies, found)
       if (duplicate) {
         return unchanged(
-          `ℹ️ Вже є у списку: ${describe(duplicate)}\nЗмінити оцінку: /rate ${duplicate.id} ${fmt(cmd.rating)}`,
+          `ℹ️ Цей фільм уже є у списку: ${describe(duplicate)}\nЩоб змінити оцінку на ${fmt(cmd.rating)}, напиши: /rate ${duplicate.id} ${fmt(cmd.rating)}`,
         )
       }
 
@@ -307,10 +323,11 @@ export async function execute(
         },
         reply: [
           `✅ Додав ${kind}: ${describe(movie)}`,
-          `🎬 ${movie.director} · ${movie.genres.join(', ')}${movie.imdbRating ? ` · IMDb ${fmt(movie.imdbRating)}` : ''}`,
-          ...(queued ? ['👀 Прибрав зі списку «потім»'] : []),
-          `🔗 ${deps.siteUrl}?film=${movie.id}`,
-          `Не той? /remove ${movie.id}`,
+          details(movie),
+          ...(queued ? ['👀 І прибрав його зі списку «потім»'] : []),
+          `🔗 На сайті: ${deps.siteUrl}?film=${movie.id}`,
+          '',
+          `Знайшов не той фільм? Видали: /remove ${movie.id} і спробуй з роком.`,
         ].join('\n'),
         change: `add #${movie.id} ${movie.originalTitle} (${movie.year})`,
       }

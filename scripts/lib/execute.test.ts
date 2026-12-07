@@ -69,7 +69,7 @@ describe('execute: watched', () => {
   it('takes a watched title off the watch-later list', async () => {
     const result = await run('Інтерстеллар 9', library([queued]))
     expect(result.library.watchlist).toEqual([])
-    expect(result.reply).toContain('Прибрав зі списку «потім»')
+    expect(result.reply).toContain('прибрав його зі списку «потім»')
   })
 
   it('refuses duplicates', async () => {
@@ -115,7 +115,7 @@ describe('execute: watch later', () => {
     expect(item && 'rating' in item).toBe(false)
     expect(result.library.movies).toEqual([alien])
     expectValid(result.library)
-    expect(result.reply).toContain('/seen 1 9')
+    expect(result.reply).toContain('«Інтерстеллар 9»')
   })
 
   it('refuses titles already watched or already queued', async () => {
@@ -124,7 +124,7 @@ describe('execute: watch later', () => {
       library(),
       deps({ ...interstellar, originalTitle: 'Alien', year: 1979 }),
     )
-    expect(watched.reply).toContain('вже дивився')
+    expect(watched.reply).toContain('уже є в переглянутих')
     const again = await run('потім Інтерстеллар', library([queued]))
     expect(again.change).toBeUndefined()
   })

@@ -16,8 +16,8 @@ export function Hero({ stats }: { stats: CatalogStats }) {
   return (
     <section className="hero container" aria-labelledby="hero-title">
       <h1 id="hero-title" className="hero__title">
-        <span>Alex and Julya</span> <span className="hero__title-accent">top</span>{' '}
-        <span>films</span>
+        <span>Alex</span> <span className="hero__title-accent">and</span> <span>Julya</span>{' '}
+        <span className="hero__title-accent">top</span> <span>films</span>
       </h1>
       <p className="hero__tagline">{t('tagline')}</p>
       <dl className="hero__stats">

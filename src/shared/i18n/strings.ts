@@ -64,7 +64,8 @@ const uk = {
   laterNote: 'Чому хочу подивитись',
   laterEmpty: 'Поки порожньо',
   laterEmptyHint: 'Напиши боту «потім Назва» — і фільм зʼявиться тут.',
-  laterIntro: 'Фільми й серіали, які хочу подивитись. Подивився — напиши боту /seen номер оцінка.',
+  laterIntro:
+    'Те, що хочемо подивитись. Подивились — напишіть боту назву й оцінку (напр. «Дюна 9»), і фільм перейде в «Переглянуті».',
   tmdbAttribution:
     'Дані та постери — TMDB. Цей сайт використовує TMDB API, але не схвалений і не сертифікований TMDB.',
 }
@@ -134,7 +135,8 @@ const en: Record<MessageKey, string> = {
   laterNote: 'Why I want to watch it',
   laterEmpty: 'Nothing here yet',
   laterEmptyHint: 'Send the bot “потім Title” and it will show up here.',
-  laterIntro: 'Films and series I want to watch. Watched one? Send the bot /seen id rating.',
+  laterIntro:
+    'What we want to watch. Watched one? Send the bot its title and a rating (e.g. “Dune 9”) and it moves to Watched.',
   tmdbAttribution:
     'Data and posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.',
 }

@@ -15,7 +15,7 @@ export interface UpdateContext {
 const MAX_ATTEMPTS = 3
 
 export const accessDenied = (chatId: number) =>
-  `🔒 Це приватний бот.\nТвій chat id: ${chatId}\nПерешли його власнику, щоб отримати доступ.`
+  `🔒 Це приватний бот: додавати фільми можуть лише його власники.\nТвій chat id: ${chatId}\nПерешли цей номер власнику бота, щоб отримати доступ.`
 
 /** "123, 456" → ["123", "456"] */
 export const parseChatIds = (value: string) =>
@@ -60,9 +60,11 @@ export async function handleUpdate(update: TelegramUpdate, ctx: UpdateContext): 
       }
       ctx.log?.(`Conflict on attempt ${attempt}, retrying`)
     }
-    await reply('❌ Не вдалося зберегти через одночасні зміни. Надішли ще раз.')
+    await reply(
+      '❌ Не вдалося зберегти: хтось змінював список у ту саму секунду. Надішли повідомлення ще раз.',
+    )
   } catch (error) {
     ctx.log?.(String(error))
-    await reply(`❌ Помилка: ${(error as Error).message}`)
+    await reply(`❌ Щось пішло не так: ${(error as Error).message}\nСпробуй ще раз за хвилину.`)
   }
 }

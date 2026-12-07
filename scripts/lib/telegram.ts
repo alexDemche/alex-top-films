@@ -20,19 +20,19 @@ export const KEYBOARD = {
   ],
   resize_keyboard: true,
   is_persistent: true,
-  input_field_placeholder: 'Назва + оцінка, або «потім Назва»',
+  input_field_placeholder: 'Напр.: Дюна 9  або  потім Дюна',
 }
 
 export const BOT_COMMANDS = [
-  { command: 'help', description: 'Як додавати фільми' },
-  { command: 'later', description: 'Список «подивитись потім»' },
-  { command: 'seen', description: 'Подивився з «потім»: /seen 3 9' },
-  { command: 'unlater', description: 'Прибрати з «потім»: /unlater 3' },
-  { command: 'last', description: 'Останні переглянуті' },
-  { command: 'find', description: 'Знайти: /find nolan' },
-  { command: 'rate', description: 'Змінити оцінку: /rate 12 8.5' },
-  { command: 'note', description: 'Змінити нотатку: /note 12 текст' },
-  { command: 'remove', description: 'Видалити: /remove 12' },
+  { command: 'help', description: 'Як додавати фільми — з прикладами' },
+  { command: 'later', description: 'Показати список «подивитись потім»' },
+  { command: 'last', description: 'Показати останні переглянуті' },
+  { command: 'find', description: 'Знайти фільм і його номер: /find назва' },
+  { command: 'rate', description: 'Змінити оцінку: /rate номер оцінка' },
+  { command: 'note', description: 'Змінити нотатку: /note номер текст' },
+  { command: 'remove', description: 'Видалити фільм: /remove номер' },
+  { command: 'seen', description: 'Подивились фільм з «потім»: /seen номер оцінка' },
+  { command: 'unlater', description: 'Прибрати з «потім»: /unlater номер' },
   { command: 'site', description: 'Посилання на сайт' },
 ]
 
@@ -41,19 +41,19 @@ export const BOT_NAME = 'Alex and Julya top films'
 
 export const BOT_DESCRIPTION = `Наш щоденник фільмів, серіалів і мультиків — Alex and Julya top films.
 
-🎬 Подивився — напиши назву й оцінку:
-«Інтерстеллар 9.5 — космос»
-«мультик Шрек 9»
+🎬 Подивились? Напиши назву й оцінку від 0 до 10:
+«Інтерстеллар 9.5»
+«мультик Шрек 9 — дуже смішно»
 
-👀 Хочеш подивитись потім:
+👀 Хочете подивитись пізніше? Почни зі слова «потім»:
 «потім Дюна»
 
-Постер, рік, режисер і жанри підтягнуться самі.
+Постер, рік, режисер і жанри я знайду сам.
 ⚡ Відповідаю одразу, сайт оновлюється за 1–2 хв.`
 
 /** Shown on the bot's profile page (up to 120 chars). */
 export const BOT_SHORT_DESCRIPTION =
-  'Щоденник фільмів: «Назва 9.5» — переглянуте, «потім Назва» — на потім.'
+  'Наш щоденник фільмів. Напиши «Дюна 9» — додам у переглянуті, «потім Дюна» — збережу на потім.'
 
 export class TelegramApi {
   private readonly token: string
