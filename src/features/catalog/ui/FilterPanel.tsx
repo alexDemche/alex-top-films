@@ -1,5 +1,6 @@
 import type { Genre } from '@/entities/movie'
 import { useI18n } from '@/shared/i18n'
+import { CloseIcon } from '@/shared/ui/icons'
 import { TOP_LIMITS, type CatalogFilters } from '../model/filters'
 import type { CatalogFacets } from '../model/filterMovies'
 import './FilterPanel.css'
@@ -8,9 +9,10 @@ interface FilterPanelProps {
   facets: CatalogFacets
   filters: CatalogFilters
   onChange: (patch: Partial<CatalogFilters>) => void
+  onClose: () => void
 }
 
-export function FilterPanel({ facets, filters, onChange }: FilterPanelProps) {
+export function FilterPanel({ facets, filters, onChange, onClose }: FilterPanelProps) {
   const { t, genre: genreLabel } = useI18n()
 
   const toggleGenre = (g: Genre) => onChange({ genre: filters.genre === g ? null : g })
@@ -18,7 +20,22 @@ export function FilterPanel({ facets, filters, onChange }: FilterPanelProps) {
   const toggleTop = (n: number) => onChange({ top: filters.top === n ? null : n })
 
   return (
-    <div id="filter-panel" className="filter-panel">
+    <div
+      id="filter-panel"
+      className="filter-panel"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onClose()
+      }}
+    >
+      <button
+        type="button"
+        className="filter-panel__close"
+        onClick={onClose}
+        aria-label={t('closeFilters')}
+        title={t('closeFilters')}
+      >
+        <CloseIcon width={16} height={16} />
+      </button>
       <fieldset className="filter-panel__group">
         <legend>{t('genres')}</legend>
         <div className="filter-panel__chips">

@@ -40,7 +40,14 @@ export function Catalog({ movies, onOpen }: CatalogProps) {
           activePanelFilters={activePanelFilters}
         />
       </div>
-      {panelOpen && <FilterPanel facets={facets} filters={filters} onChange={setFilters} />}
+      {panelOpen && (
+        <FilterPanel
+          facets={facets}
+          filters={filters}
+          onChange={setFilters}
+          onClose={() => setPanelOpen(false)}
+        />
+      )}
 
       <div className="catalog__summary" aria-live="polite">
         <span>{t('results', { n: results.length, total: movies.length })}</span>
