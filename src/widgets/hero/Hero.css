@@ -1,10 +1,10 @@
 .hero {
-  padding-block: clamp(1.5rem, 6vw, 4rem) clamp(1.5rem, 4vw, 2.5rem);
+  padding-block: clamp(1rem, 4vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
 }
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 9vw, 6rem);
+  font-size: clamp(2rem, 6vw, 3.75rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.03em;
@@ -16,8 +16,8 @@
 }
 
 .hero__tagline {
-  max-width: 34ch;
-  margin-top: 1rem;
+  max-width: 60ch;
+  margin-top: 0.75rem;
   color: var(--text-muted);
   font-size: clamp(1rem, 2vw, 1.15rem);
 }

@@ -23,7 +23,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgb(11 10 9 / 0.92) 25%, rgb(11 10 9 / 0.55)),
+    linear-gradient(90deg, rgb(11 10 9 / 0.95) 30%, rgb(11 10 9 / 0.6) 65%, rgb(11 10 9 / 0.2)),
+    linear-gradient(0deg, rgb(11 10 9 / 0.6), transparent 40%),
     radial-gradient(
       600px 300px at 0% 100%,
       color-mix(in srgb, var(--spot-accent) 25%, transparent),
@@ -33,14 +34,13 @@
 
 .spotlight__backdrop {
   position: absolute;
-  inset: -40px;
+  inset: 0;
   z-index: -2;
-  width: calc(100% + 80px);
-  max-width: none;
-  height: calc(100% + 80px);
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  filter: blur(28px) saturate(1.3);
-  opacity: 0.55;
+  object-position: center 25%;
+  opacity: 0.75;
 }
 
 .spotlight__poster {

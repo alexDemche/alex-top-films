@@ -21,6 +21,7 @@ Requires `TMDB_API_KEY` in `.env.local` (see `.env.example`). If missing, ask th
 ## Commands
 
 - `npm run check`: validate data, typecheck, lint, test. Run it before committing code changes.
+- `npm run enrich [-- --write]`: backfill tmdbId/imdbId/backdrop/overview for entries missing them.
 - `npm run dev` / `npm run build`
 
 ## Conventions

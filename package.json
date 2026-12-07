@@ -20,7 +20,8 @@
     "check": "npm run validate && npm run typecheck && npm run lint && npm run test",
     "film": "node --env-file-if-exists=.env.local scripts/film.ts",
     "telegram:setup": "node --env-file-if-exists=.env.local scripts/telegram-setup.ts",
-    "telegram:sync": "node --env-file-if-exists=.env.local scripts/telegram-sync.ts"
+    "telegram:sync": "node --env-file-if-exists=.env.local scripts/telegram-sync.ts",
+    "enrich": "node --env-file-if-exists=.env.local scripts/enrich.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

@@ -20,7 +20,7 @@ export function Spotlight({ movies, onOpen }: SpotlightProps) {
 
   if (!movie) return null
 
-  const backdrop = imageUrl(movie.backdrop ?? movie.poster, movie.backdrop ? 'w1280' : 'w500')
+  const backdrop = movie.backdrop ? imageUrl(movie.backdrop, 'w1280') : null
   const blurb = movie.note ?? movie.overview?.[language]
 
   return (
@@ -30,7 +30,7 @@ export function Spotlight({ movies, onOpen }: SpotlightProps) {
       style={{ '--spot-accent': movie.accent ?? 'var(--accent)' } as CSSProperties}
     >
       <div className="spotlight__card" key={movie.id}>
-        <img className="spotlight__backdrop" src={backdrop} alt="" aria-hidden />
+        {backdrop && <img className="spotlight__backdrop" src={backdrop} alt="" aria-hidden />}
         <button type="button" className="spotlight__poster" onClick={() => onOpen(movie)}>
           <Poster movie={movie} sizes="(max-width: 640px) 40vw, 240px" priority />
           <span className="visually-hidden">{t('spotlightOpen')}</span>
