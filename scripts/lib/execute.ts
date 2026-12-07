@@ -175,19 +175,23 @@ export async function execute(
       const q = normalize(cmd.query)
       const matches = (m: WatchItem) =>
         normalize(`${m.title} ${m.originalTitle} ${m.director}`).includes(q)
+      // Watched and watch-later numbers are separate, so spell out the exact commands.
       const lines = [
-        ...movies.filter(matches).map(describe),
-        ...watchlist.filter(matches).map(describeLater),
+        ...movies
+          .filter(matches)
+          .map(
+            (m) =>
+              `${describe(m)}\n   змінити оцінку: /rate ${m.id} ${fmt(m.rating)} · видалити: /remove ${m.id}`,
+          ),
+        ...watchlist
+          .filter(matches)
+          .map(
+            (m) =>
+              `${describeLater(m)}\n   подивились: /seen ${m.id} 9 · прибрати: /unlater ${m.id}`,
+          ),
       ]
       if (!lines.length) return unchanged(`🤷 Нічого не знайшов за «${cmd.query}»`)
-      return unchanged(
-        [
-          '🔎 Знайшов:',
-          ...lines.slice(0, 20),
-          '',
-          'Номер (#12) потрібен для /rate, /note, /remove.',
-        ].join('\n'),
-      )
+      return unchanged(['🔎 Знайшов:', ...lines.slice(0, 10)].join('\n\n'))
     }
 
     case 'last': {

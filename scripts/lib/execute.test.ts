@@ -129,6 +129,13 @@ describe('execute: watch later', () => {
     expect(again.change).toBeUndefined()
   })
 
+  it('/find spells out commands for each list, since their numbers differ', async () => {
+    const lib: Library = { movies: [alien], watchlist: [{ ...queued, id: 1, title: 'Чужі' }] }
+    const { reply } = await run('/find чуж', lib)
+    expect(reply).toContain('/rate 1 8.9 · видалити: /remove 1')
+    expect(reply).toContain('/seen 1 9 · прибрати: /unlater 1')
+  })
+
   it('moves an item to watched with /seen', async () => {
     const result = await run('/seen 3 9.5 — шедевр', library([queued]))
     expect(result.library.watchlist).toEqual([])
