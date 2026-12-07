@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": 1,
+    "mediaType": "movie",
+    "title": "Падіння кита",
+    "originalTitle": "Whalefall",
+    "year": 2026,
+    "director": "Brian Duffield",
+    "genres": [
+      "Thriller"
+    ],
+    "poster": "/4cbhQ7fClLEi9QgP6AXQQKjpbnU.jpg",
+    "backdrop": "/uCA9Uz9Iq7PxCc21S5cRrjyEn2x.jpg",
+    "overview": {
+      "uk": "Після смерті батька Джей Ґардінер вирушає до узбережжя Центральної Каліфорнії, щоб виконати його останню волю. Під час занурення хлопця ковтає гігантський кашалот. Опинившись у череві тварини та маючи лише годину запасу кисню, Джей усвідомлює, що саме важко здобуті життєві уроки батька можуть стати ключем до його порятунку.",
+      "en": "Following the death of his father, Jay Gardiner goes diving off the central Coast of California in search of his remains, but is swallowed by a massive sperm whale. While trapped inside its belly with only one hour of oxygen left, Jay comes to realize that the hard-earned lessons his father imparted may be the key to his escape."
+    },
+    "tmdbId": 1255833,
+    "imdbId": "tt28535715",
+    "accent": "#8a5a44",
+    "addedAt": "2026-12-07"
+  }
+]
