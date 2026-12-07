@@ -245,29 +245,6 @@
     "accent": "#7b2d8e"
   },
   {
-    "id": 12,
-    "mediaType": "series",
-    "title": "Ферзевий гамбіт",
-    "originalTitle": "The Queen's Gambit",
-    "year": 2020,
-    "director": "Scott Frank",
-    "genres": [
-      "Drama"
-    ],
-    "rating": 9,
-    "imdbRating": 8.5,
-    "note": "Стиль і сильна історія",
-    "poster": "/pP47l8bCBci3EUzfLNWEv3CJxt5.jpg",
-    "backdrop": "/ktZaQ4FEmKpRgetiBooZETYQbmQ.jpg",
-    "overview": {
-      "uk": "1950-ті роки. У сирітському притулку дівчинка проявляє неймовірний хист до шахів. Розпочинається блискавичний шлях до слави. Залишилося приборкати наркотичну залежність.",
-      "en": "In a 1950s orphanage, a young girl reveals an astonishing talent for chess and begins an unlikely journey to stardom while grappling with addiction."
-    },
-    "tmdbId": 87739,
-    "imdbId": "tt10048342",
-    "accent": "#f5f5dc"
-  },
-  {
     "id": 13,
     "mediaType": "series",
     "title": "Володар перснів: Кілець сили",
