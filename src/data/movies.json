@@ -1065,5 +1065,29 @@
     "imdbId": "tt15239678",
     "accent": "#6b8cce",
     "addedAt": "2026-12-07"
+  },
+  {
+    "id": 45,
+    "mediaType": "movie",
+    "title": "Термінатор",
+    "originalTitle": "The Terminator",
+    "year": 1984,
+    "director": "James Cameron",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Sci-Fi"
+    ],
+    "rating": 8.9,
+    "poster": "/raa9BIxugs5nchxxyLCPzyBM1kI.jpg",
+    "backdrop": "/ffdqHMWkh1h9MABwIfbfRJhgFW6.jpg",
+    "overview": {
+      "uk": "Після жахливої атомної війни, владу на землі захопили роботи-вбивці. Вони несуть смерть і повне знищення всьому живому. Залишки тих, що зуміли вижити людей ховаються в підземеллі і ведуть відчайдушну боротьбу за виживання. Завдяки своєму талановитому лідеру Джону Коннору вони наближаються до перемоги, але щоб зруйнувати плани опору, роботи відправляють в минуле жахливого кіборгіа-вбивцю. У нього завдання - запобігти народженню лідера опору. Для цього він повинен знайти матір героя. Щоб захистити жінку, опір відправляє в минуле свого бійця, але що може зробити звичайна людина в поєдинку з термінатором?",
+      "en": "In the post-apocalyptic future, reigning tyrannical supercomputers teleport a cyborg assassin known as the \"Terminator\" back to 1984 to kill Sarah Connor, whose unborn son is destined to lead insurgents against 21st century mechanical hegemony. Meanwhile, the human-resistance movement dispatches a lone warrior to safeguard Sarah. Can he stop the virtually indestructible killing machine?"
+    },
+    "tmdbId": 218,
+    "imdbId": "tt0088247",
+    "accent": "#d0632b",
+    "addedAt": "2026-12-09"
   }
 ]
