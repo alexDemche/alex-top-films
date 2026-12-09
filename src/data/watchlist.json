@@ -131,5 +131,27 @@
     "imdbId": "tt10794054",
     "accent": "#c9a227",
     "addedAt": "2026-12-07"
+  },
+  {
+    "id": 8,
+    "mediaType": "movie",
+    "title": "Дюна: Частина третя",
+    "originalTitle": "Dune: Part Three",
+    "year": 2026,
+    "director": "Denis Villeneuve",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "poster": "/xjtDxW0EhBEpHI8U7L8UlzVymoQ.jpg",
+    "backdrop": "/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg",
+    "overview": {
+      "uk": "Минуло майже два десятиліття відтоді, як Пол Атрід захопив владу в Імперіумі. Тепер він — безжальний Імператор, змушений розплачуватися за своє правління: старі союзники повертаються, з’являються нові жахливі загрози, а в кожній тіні чатує зрада. Переслідуваний видіннями краху Імперії та поверненням коханої, яку він давно втратив, Пол опиняється втягнутим у масштабну змову, у центрі якої — загадкова роль Чані. Вороги стискають кільце, і Пол мусить усвідомити справжню ціну влади та долю тих, кого він любить понад усе.",
+      "en": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most."
+    },
+    "tmdbId": 1170608,
+    "imdbId": "tt31378509",
+    "accent": "#6b8cce",
+    "addedAt": "2026-12-09"
   }
 ]
