@@ -153,5 +153,26 @@
     "imdbId": "tt31378509",
     "accent": "#6b8cce",
     "addedAt": "2026-12-09"
+  },
+  {
+    "id": 9,
+    "mediaType": "series",
+    "title": "Напівлюдина",
+    "originalTitle": "Half Man",
+    "year": 2026,
+    "director": "Richard Gadd",
+    "genres": [
+      "Drama"
+    ],
+    "poster": "/x4n2SKlmDHzrzb1JmwNMGAugyxg.jpg",
+    "backdrop": "/ycvotLM16w7XWjpbBtbbo3zV38S.jpg",
+    "overview": {
+      "uk": "Рубен з’являється на весіллі свого відчуженого брата Найлла, стаючи каталізатором переосмислення останніх 40 років їхніх стосунків.",
+      "en": "When Niall's estranged 'brother' Ruben shows up at his wedding, it leads to an explosion of violence that catapults us back through their lives."
+    },
+    "tmdbId": 257994,
+    "imdbId": "tt32767294",
+    "accent": "#c9a227",
+    "addedAt": "2026-12-24"
   }
 ]
